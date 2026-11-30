@@ -6,7 +6,7 @@ argument-hint: "<PR number or URL | branch | commit range>"
 
 # Change Sheet
 
-A change is presented as a proof: the reader can try to show it fails the intent, step by step, and see where it survives and where nothing shows that it does.
+A change is presented as a proof: the reader can try to show it failows the intent, step by step, and see where it survives and where nothing shows that it does.
 
 Rules live in `references/` beside this file. Read `intent-ladder.md`, `change-as-proof.md`, `evidence-marks.md`, `disclosure.md` before Phase 2. `overlays.md` for Phase 0.
 
