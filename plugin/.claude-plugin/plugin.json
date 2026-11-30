@@ -1,0 +1,5 @@
+{
+  "name": "human-context-engineering",
+  "version": "0.1.0",
+  "description": "Skills for conveying a system or a change to a person in the least space: drawing-sheet (a 'why' page with states and lenses) and change-sheet (one change on one screen). Each supports a per-author overlay."
+}
