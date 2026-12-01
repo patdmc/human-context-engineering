@@ -98,4 +98,4 @@ Reading repositories, running `build.py`, and rendering need a shell. In Claude 
 
 ## Evidence base
 
-Two pages, 2026-11-22 to 2026-11-23: a connection-configuration registry and an app/platform boundary. Sixteen author corrections in two days shaped the checklist above; the costliest was reporting three list layouts as done without rendering them.
+Two pages, 2026-11-22 to 2026-11-23. Sixteen author corrections in two days shaped the checklist above; the costliest was reporting three list layouts as done without rendering them.

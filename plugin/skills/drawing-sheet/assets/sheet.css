@@ -2,19 +2,19 @@
    Colour is by called service: the same service has the same colour wherever a copy or a view of its facts sits. */
 :root {
   --paper: #f7f8f4; --fill: #e4e9dc; --ink: #14203a; --ink-soft: #33415c; --grid: rgba(28, 42, 72, 0.075); --signal: #cf3f22;
-  --c-bds: #a9cdf2; --c-rlp: #a5dccf; --c-cfg: #dfe88a; --c-mls: #e3b8e8; --c-spa: #f8cf9e; --c-cpv: #f6b3a6;
-  --l-bds: #2f6fb3; --l-rlp: #1f7f72; --l-cfg: #7a8a1c; --l-mls: #8a4aa0; --l-spa: #b9690f; --l-cpv: #b5503e;
+  --c-k1: #a9cdf2; --c-k2: #a5dccf; --c-k3: #dfe88a; --c-k4: #e3b8e8; --c-k5: #f8cf9e; --c-k6: #f6b3a6;
+  --l-k1: #2f6fb3; --l-k2: #1f7f72; --l-k3: #7a8a1c; --l-k4: #8a4aa0; --l-k5: #b9690f; --l-k6: #b5503e;
   --display: 'Jost', 'Futura', 'Century Gothic', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #0e2844; --fill: #133356; --ink: #dce7f4; --ink-soft: #b9cbe2; --grid: rgba(220, 231, 244, 0.07); --signal: #ff7c52;
-  --c-bds: #1f4f80; --c-rlp: #1d5c52; --c-cfg: #5a6420; --c-mls: #6a3a72; --c-spa: #7a4f1d; --c-cpv: #7b3a30;
-  --l-bds: #7db5ea; --l-rlp: #7fd3c4; --l-cfg: #cdd96a; --l-mls: #d9a3e0; --l-spa: #f0b469; --l-cpv: #f0a091; color-scheme: dark } }
+  --c-k1: #1f4f80; --c-k2: #1d5c52; --c-k3: #5a6420; --c-k4: #6a3a72; --c-k5: #7a4f1d; --c-k6: #7b3a30;
+  --l-k1: #7db5ea; --l-k2: #7fd3c4; --l-k3: #cdd96a; --l-k4: #d9a3e0; --l-k5: #f0b469; --l-k6: #f0a091; color-scheme: dark } }
 :root[data-theme="dark"] {
   --paper: #0e2844; --fill: #133356; --ink: #dce7f4; --ink-soft: #b9cbe2; --grid: rgba(220, 231, 244, 0.07); --signal: #ff7c52;
-  --c-bds: #1f4f80; --c-rlp: #1d5c52; --c-cfg: #5a6420; --c-mls: #6a3a72; --c-spa: #7a4f1d; --c-cpv: #7b3a30;
-  --l-bds: #7db5ea; --l-rlp: #7fd3c4; --l-cfg: #cdd96a; --l-mls: #d9a3e0; --l-spa: #f0b469; --l-cpv: #f0a091; color-scheme: dark }
+  --c-k1: #1f4f80; --c-k2: #1d5c52; --c-k3: #5a6420; --c-k4: #6a3a72; --c-k5: #7a4f1d; --c-k6: #7b3a30;
+  --l-k1: #7db5ea; --l-k2: #7fd3c4; --l-k3: #cdd96a; --l-k4: #d9a3e0; --l-k5: #f0b469; --l-k6: #f0a091; color-scheme: dark }
 
 body {
   background-color: var(--paper);
@@ -81,16 +81,16 @@ tspan.sig { fill: var(--signal); font-weight: 600; }
 
 /* copies and views, by called service */
 .card { stroke: var(--ink); stroke-width: 1.2; }
-.c-bds { fill: var(--c-bds); } .c-rlp { fill: var(--c-rlp); } .c-cfg { fill: var(--c-cfg); } .c-mls { fill: var(--c-mls); } .c-spa { fill: var(--c-spa); } .c-cpv { fill: var(--c-cpv); }
-.h-bds, .h-rlp, .h-cfg, .h-mls, .h-spa, .h-cpv { fill: var(--paper); stroke-width: 2.4; stroke-dasharray: 5 3; }
-.h-bds { stroke: var(--l-bds); } .h-rlp { stroke: var(--l-rlp); } .h-cfg { stroke: var(--l-cfg); } .h-mls { stroke: var(--l-mls); } .h-spa { stroke: var(--l-spa); } .h-cpv { stroke: var(--l-cpv); }
+.c-k1 { fill: var(--c-k1); } .c-k2 { fill: var(--c-k2); } .c-k3 { fill: var(--c-k3); } .c-k4 { fill: var(--c-k4); } .c-k5 { fill: var(--c-k5); } .c-k6 { fill: var(--c-k6); }
+.h-k1, .h-k2, .h-k3, .h-k4, .h-k5, .h-k6 { fill: var(--paper); stroke-width: 2.4; stroke-dasharray: 5 3; }
+.h-k1 { stroke: var(--l-k1); } .h-k2 { stroke: var(--l-k2); } .h-k3 { stroke: var(--l-k3); } .h-k4 { stroke: var(--l-k4); } .h-k5 { stroke: var(--l-k5); } .h-k6 { stroke: var(--l-k6); }
 .cell-none { fill: none; stroke: var(--ink); stroke-width: 0.8; stroke-dasharray: 2 3; opacity: 0.6; }
 .mark { fill: none; stroke: var(--signal); stroke-width: 2.4; }
 .void { fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-dasharray: 9 6; }
 
 /* state and paths */
 .sheet[data-state="today"] .st-with, .sheet[data-state="with"] .st-today { display: none; }
-.sheet[data-lens="hosts"] .dim:not(.e-bds), .sheet[data-lens="change"] .dim:not(.e-bds) { opacity: 0.22; }
+.sheet[data-lens="hosts"] .dim:not(.e-k1), .sheet[data-lens="change"] .dim:not(.e-k1) { opacity: 0.22; }
 
 /* covers */
 .cover { cursor: pointer; }

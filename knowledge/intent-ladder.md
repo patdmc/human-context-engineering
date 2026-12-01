@@ -6,10 +6,10 @@ A reader checks a system or a change against what it was for. The page gives the
 
 | Rung | Answers | Example |
 |---|---|---|
-| Intent | What need does this meet, stated as the need | "Each fact about a connection has one owner who can see it and change it" |
-| Purpose | Why this approach meets the need | One catalog, keyed on the caller, joined with one address per callee |
-| Function | What it does | Resolves defaults, edge, tier and override into one document per app |
-| Form | How it is built | TOML files, a resolver crate, a ConfigMap per app |
+| Intent | What need does this meet, stated as the need | "A borrower sees one due date, the same at every branch" |
+| Purpose | Why this approach meets the need | One loan record per copy, joined with each branch's opening days |
+| Function | What it does | Resolves default, format and branch rules into one date per loan |
+| Form | How it is built | A rules table, a date function, a nightly export per branch |
 
 ## Rules
 
