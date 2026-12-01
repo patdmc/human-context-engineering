@@ -47,6 +47,42 @@ footer { border-top:1px solid var(--rule); padding-top:14px; color:var(--muted);
 }</pre></div></section><section class="row"><h2>Refused</h2><div><p>The same sheet with three errors: a changed file in no bucket, a citation past the end of the file, and a test that is not there. Real output:</p><pre class="bad">PROBLEM: buckets: CHANGES.rst is in no bucket
 PROBLEM: read[0]: src/click/types.py:8950 has 1090 lines at 38c0579d7
 PROBLEM: obligations[2]: tests/test_types.py does not contain test_newline_in_path
-nothing written: 3 problems</pre><p>The fix is to find the support or lower the status.</p></div></section><section class="row"><h2>Landed?</h2><div><p>Read from the default branch, never from a badge.</p><div class="scroll"><table><thead><tr><th>What git shows</th><th>The sheet says</th></tr></thead><tbody><tr><td>Head is an ancestor, or a commit there carries the same patch, or every commit is there under another id</td><td>Yes</td></tr><tr><td>It landed, and every changed file is back as it was</td><td>Landed, then reverted</td></tr><tr><td>Some files match and no commit carries the patch</td><td>Not established</td></tr><tr><td>Nothing there, while the pull request says MERGED</td><td>No. The pull request says MERGED</td></tr><tr><td>Nothing there, and the local copy may be old</td><td>Not established</td></tr></tbody></table></div></div></section><section class="row"><h2>Status</h2><div><div class="scroll"><table><thead><tr><th>Word</th><th>Needs</th></tr></thead><tbody><tr><td>proved</td><td>a run, and the reference it was compared against</td></tr><tr><td>tested</td><td>a named test in a file, and a green check or a recorded run</td></tr><tr><td>inspected</td><td>lines that exist at that commit</td></tr><tr><td>open</td><td>what is missing</td></tr></tbody></table></div></div></section><section class="row"><h2>Limits</h2><div><p>The script checks that lines, files and test names exist. It cannot tell whether they support the claim, or whether a run recorded by hand took place. The sheet is longer than one screen.</p></div></section>
+nothing written: 3 problems</pre><p>The fix is to find the support or lower the status.</p></div></section><section class="row"><h2>Landed?</h2><div><p>Read from the default branch, never from a badge.</p><div class="scroll"><table><thead><tr><th>What git shows</th><th>The sheet says</th></tr></thead><tbody><tr><td>Head is an ancestor, or a commit there carries the same patch, or every commit is there under another id</td><td>Yes</td></tr><tr><td>It landed, and every changed file is back as it was</td><td>Landed, then reverted</td></tr><tr><td>Some files match and no commit carries the patch</td><td>Not established</td></tr><tr><td>Nothing there, while the pull request says MERGED</td><td>No. The pull request says MERGED</td></tr><tr><td>Nothing there, and the local copy may be old</td><td>Not established</td></tr></tbody></table></div></div></section><section class="row"><h2>Status</h2><div><div class="scroll"><table><thead><tr><th>Word</th><th>Needs</th></tr></thead><tbody><tr><td>proved</td><td>a run, and the reference it was compared against</td></tr><tr><td>tested</td><td>a named test in a file, and a green check or a recorded run</td></tr><tr><td>inspected</td><td>lines that exist at that commit</td></tr><tr><td>open</td><td>what is missing</td></tr></tbody></table></div></div></section><section class="row"><h2>As a pull request</h2><div><p>The same data also makes the pull request description, with the same refusals: what a reader cannot get from the diff, and no walk through it. For 2728:</p><pre>**An invalid path&#x27;s error stays on one line when the path holds a newline**
+
+A directory name holding a newline split the message across two lines.
+
+Asked by Nhfiam, 2024-03-30, issue 2697.
+
+### Not shown to work
+
+- **The new test fails on the old code and passes on the new**: no CI check is on the pull request now; not run for this sheet
+- **Windows shows the same result**: the test is skipped on Windows
+
+### What I need from you
+
+- **Accept** the changed translation key
+
+### What changes
+
+- directory `my` newline `dir`, `dir_okay=False`: File &#x27;my↵dir&#x27; is a directory. (↵ is a real line break) → File &#x27;my\\ndir&#x27; is a directory.
+- Unchanged: a plain directory name
+
+### Beyond this change
+
+- **translation key**: the translated string itself changed, so a catalog holding the old text no longer matches
+
+### Where the judgment is
+
+- [`src/click/types.py:895`](https://github.com/pallets/click/blob/38c0579d72e42997d78df76abab7d4642ea5239f/src/click/types.py#L895) the whole change to behaviour
+
+&lt;details&gt;&lt;summary&gt;What supports the rest: 2 inspected&lt;/summary&gt;
+
+- The message uses the same `!r` form as its siblings: inspected, [`src/click/types.py:878-922`](https://github.com/pallets/click/blob/38c0579d72e42997d78df76abab7d4642ea5239f/src/click/types.py#L878-L922)
+- The new test asserts the escaped newline: inspected, [`tests/test_types.py:241-246`](https://github.com/pallets/click/blob/38c0579d72e42997d78df76abab7d4642ea5239f/tests/test_types.py#L241-L246)
+
+&lt;/details&gt;
+
+&lt;sub&gt;17 changed lines: 2 judgment, 12 tests and fixtures, 3 decision and docs. Counted from git at 38c0579d7; a later push makes this out of date. Cited lines and test names exist; whether they support a claim is yours to judge.&lt;/sub&gt;
+</pre><p>No study was found that measured whether this helps a reviewer understand more.</p></div></section><section class="row"><h2>Limits</h2><div><p>The script checks that lines, files and test names exist. It cannot tell whether they support the claim, or whether a run recorded by hand took place. The sheet is longer than one screen.</p></div></section>
 </main>
 </body></html>

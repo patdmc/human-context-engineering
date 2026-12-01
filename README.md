@@ -26,6 +26,8 @@ PROBLEM: obligations[2]: tests/test_types.py does not contain test_newline_in_pa
 nothing written: 3 problems
 ```
 
+The same data makes a pull request description: `sheet.py describe` ([example](examples/change-sheet/click-2728.md)).
+
 It checks that cited lines, files and test names exist. Whether they support the claim, and whether a run recorded by hand took place, is for a person to judge.
 
 ## Install

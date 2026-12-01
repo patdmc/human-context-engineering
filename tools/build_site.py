@@ -165,7 +165,7 @@ def build():
     out["change-sheet.html"] = page("How a Change Sheet Works", """
 <h1>The author writes judgment; git supplies the facts</h1>
 <p class="lead">A sheet is a JSON file. A script renders it, fills in what git knows, and writes nothing when a claim lacks what its status requires.</p>
-%s%s%s%s%s""" % (
+%s%s%s%s%s%s""" % (
         row("Write", "<p>Two claims from the 2728 sheet. One cites lines. The other has nothing behind it, and says what is missing.</p><pre>%s</pre>" % html.escape(part)),
         row("Refused", '<p>The same sheet with three errors: a changed file in no bucket, a citation past the end of the file, and a test that is not there. Real output:</p><pre class="bad">%s</pre><p>The fix is to find the support or lower the status.</p>' % html.escape(read("examples", "change-sheet", "refused.txt").strip())),
         row("Landed?", '<p>Read from the default branch, never from a badge.</p><div class="scroll"><table><thead><tr><th>What git shows</th><th>The sheet says</th></tr></thead><tbody>'
@@ -177,6 +177,7 @@ def build():
         row("Status", '<div class="scroll"><table><thead><tr><th>Word</th><th>Needs</th></tr></thead><tbody>'
             "<tr><td>proved</td><td>a run, and the reference it was compared against</td></tr><tr><td>tested</td><td>a named test in a file, and a green check or a recorded run</td></tr>"
             "<tr><td>inspected</td><td>lines that exist at that commit</td></tr><tr><td>open</td><td>what is missing</td></tr></tbody></table></div>"),
+        row("As a pull request", "<p>The same data also makes the pull request description, with the same refusals: what a reader cannot get from the diff, and no walk through it. For 2728:</p><pre>%s</pre><p>No study was found that measured whether this helps a reviewer understand more.</p>" % html.escape(read("examples", "change-sheet", "click-2728.md"))),
         row("Limits", "<p>The script checks that lines, files and test names exist. It cannot tell whether they support the claim, or whether a run recorded by hand took place. The sheet is longer than one screen.</p>")),
         "How a change sheet is built and what it refuses.")
 
