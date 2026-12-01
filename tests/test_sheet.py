@@ -165,7 +165,7 @@ class Build(Base):
         self.assertEqual(b.count("</details>"), 1)
 
     def test_description_cannot_close_an_issue(self):
-        for t in ("fixes #1", "Fix: #1", "closed o/r#1", "Resolves https://github.com/o/r/issues/1", "close #1"):
+        for t in ("fixes #1", "Fix: #1", "closed o/r#1", "Resolves https://github.com/o/r/issues/1", "close #1", "fixes GH-1"):
             self.assertNotRegex(sheet.M(t), r"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\b")
             self.assertIn("1", sheet.M(t))
         self.assertEqual(sheet.M("fixes the bug"), "fixes the bug")

@@ -540,9 +540,10 @@ def M(s):
             out.append("`%s`" % part)
         else:
             part = re.sub(r"([\\*_\[\]~|`])", r"\\\1", part)
-            part = part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("$", "&#36;")
+            part = part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             # "fixes #1" in a pull request body closes the issue on merge; the text should only link it.
-            part = re.sub(r"(?i)\b(clos|fix|resolv)(?=(?:e[sd]?|e?s|ed)?:?\s+\S*(?:#\d|/issues/\d))", "\\1\u200b", part)
+            part = re.sub(r"(?i)\b(cl|fi|re)(?=(?:ose[sd]?|x(?:es|ed)?|solve[sd]?):?\s+\S*(?:#\d|GH-\d|/issues/\d))", "\\1\u200b", part)
+            part = part.replace("$", "<span>$</span>")
             part = re.sub(r"^([#+\-]|\d+[.)])", r"\\\1", part)
             out.append(re.sub(r"@(?=\w)", "@\u200b", part))
     return "".join(out)
