@@ -6,7 +6,7 @@ argument-hint: "<PR number or URL | branch | commit range>"
 
 # Change Sheet
 
-A change is presented as a proof: the reader can try to show it failows the intent, step by step, and see where it survives and where nothing shows that it does.
+A change is presented as a proof: the reader can try to show it fails the intent, step by step, and see where it survives and where nothing shows that it does.
 
 Rules live in `references/` beside this file. Read `intent-ladder.md`, `change-as-proof.md`, `evidence-marks.md`, `disclosure.md` before Phase 2. `overlays.md` for Phase 0.
 
@@ -45,22 +45,43 @@ Behaviour-preserving change (an upgrade, a port, a refactor) → it needs valida
 
 ## Phase 3: Build
 
-1. Copy `assets/change-sheet.html` → `<name>.html`. Fill every `{{slot}}`.
-2. Delete a section the change has nothing for. Never leave one empty.
-3. Code excerpts: escape `<`, `>`, `&`. Keep them short; the reader can open the file.
-4. Shape bar widths are percentages of the total; check they sum to 100.
+The sheet is data; `assets/sheet.py` renders it. Never write or edit the HTML.
+
+1. `python3 assets/sheet.py facts --repo <clone> --base <base> --head <head> [--pr N]`: files, line counts, landed. For a merged change give the base it was opened on.
+2. Write `<name>.json`. Required: `change`, `kind`, `intent.text`, `buckets`, `decide`. `alters` also needs `behaviour` and `obligations`, and takes no `validation`; `preserves` takes no `obligations`, and without `validation` the sheet shows it open. Leave out any other key the change has nothing for; an empty value is refused.
+3. `python3 assets/sheet.py build <name>.json`. Each PROBLEM is a claim without its support: find the support or lower the status. Never reword a claim to pass.
+
+| Key | Holds |
+|---|---|
+| `change` | `repo` (path from the JSON), `base`, `head`, `pr`, and `default`, which must be the remote's default branch; needed only when there is no remote to ask |
+| `kind` | `alters` or `preserves`; `class` is optional wording for the kicker |
+| `intent` | `text`, `why`, `source` {`who`, `date`, `where`}, `parts`. Nothing on record: no `source`, no `parts` |
+| `intent.parts[]` | `need`, `before`, `after`, `status` (built, already met, not built), `mark` (checked + `source` as `path:first-last`; tested + `test`; stated) |
+| `buckets` | judgment, plumbing, tests, docs, generated: lists of paths or globs. Every changed file in exactly one; an exact path beats a glob |
+| `decisions[]` | `choice`, `ruled_out` |
+| `behaviour[]` | `case`, `before`, `after`; at least one with before equal to after |
+| `mechanism` | `alt`, `svg` (shapes and text only; classes box, boxc, ln, lnc, hd, hdc, mut, acc) |
+| `read[]` | `lines` (`path:first-last` at head; the script pulls the excerpt), `why` |
+| `surface[]` | `area`, `change` (leave out for unchanged) |
+| `obligations[]` | `claim`, `status`: proved + `run`, `reference`; tested + `test`; inspected + `lines`; open + `missing` |
+| `test` | `file`, `name`, and `ci` (a check's name) or `ran` (what, when, result) |
+| `validation` | for `preserves`: `command`, `inputs`, `old`, `new`, `result`, `differences` |
+| `decide[]` | `verb` (review, record, accept), `what` |
+| `widens`, `check` | flag text; `check.intent`, `check.break` for the self-check answers |
+
+The script supplies, and the data may not state: line counts, landed, the ack count, reviewers, excerpts.
 
 ## Phase 4: Check
 
-`python3 assets/check.py <name>.html`
+`python3 assets/sheet.py verify <name>.json <name>.html`, then `python3 assets/check.py <name>.html`
 
 | Check | Pass |
 |---|---|
-| Markup | no problems; no unfilled slot |
+| Verify | the page matches its data and was not edited |
 | First screen | intent, flags, intent met: enough to say what was wanted and whether it was delivered |
-| Shape | bucket counts sum to the diff's total |
-| Landed | re-checked against the default branch at build time |
-| Each mark | ● only where a primary source was read today |
+| Landed | built today, online; an offline build says so on the sheet |
+| Each citation | the lines support the claim. The script checks only that they exist, and that a test's name appears in its file |
+| Each `ran`, `proved`, `validation` | you ran it. The script cannot know |
 | Render | looked at, desktop and 400 px |
 
 No browser → say the sheet was not rendered.
@@ -71,7 +92,7 @@ Private artifact; sharing is the user's. Report the link, the ack count, whether
 
 ## What needs Claude Code
 
-Reading a pull request, its diff and its CI needs a shell with `gh`. In Claude Desktop without one: build the sheet from a pasted diff and description, and mark every status the author's statement only.
+Reading a pull request, its diff and its CI needs a shell with `gh`. In Claude Desktop without one: `sheet.py` cannot run. Give the slots as text from the pasted diff, and mark every status the author's statement only.
 
 ## Never
 
@@ -79,6 +100,7 @@ Reading a pull request, its diff and its CI needs a shell with `gh`. In Claude D
 - Mark a claim tested without naming the test
 - Report a change as landed from its badge
 - Leave an empty section
+- Hand-edit the built page
 - Share or post without being asked
 
 ## Evidence base
