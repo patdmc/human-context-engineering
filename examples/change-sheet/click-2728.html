@@ -1,0 +1,93 @@
+<title>Change Sheet PR 2728</title>
+<meta charset="utf-8"><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one instrument sheet. Fixed slots down a single column, label rail on the left, each row opens in place. */
+:root {
+  --bg: #f7f8f6; --panel: #ffffff; --fg: #1b211f; --muted: #66706c; --rule: #d9dedb;
+  --changed: #0b6e8a; --changed-soft: #dcecf1; --crit: #b3261e; --crit-soft: #f8e1df;
+  --ok: #2f6b3c; --quiet: #a9b1ad;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121615; --panel: #1a1f1e; --fg: #e6ebe8; --muted: #98a39e; --rule: #2f3735;
+  --changed: #5fc0dc; --changed-soft: #173640; --crit: #ff8a80; --crit-soft: #42201d;
+  --ok: #86c995; --quiet: #5c6662; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121615; --panel: #1a1f1e; --fg: #e6ebe8; --muted: #98a39e; --rule: #2f3735;
+  --changed: #5fc0dc; --changed-soft: #173640; --crit: #ff8a80; --crit-soft: #42201d;
+  --ok: #86c995; --quiet: #5c6662; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.sheet { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+a { color: var(--changed); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--changed); outline-offset: 2px; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header h1 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 4px 0 8px; text-wrap: balance; max-width: 40em; }
+.how { margin: 0 0 10px; max-width: 46em; color: var(--muted); font-size: 15px; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; }
+.flag { font-family: var(--mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 3px; }
+.flag.crit { background: var(--crit-soft); border-color: var(--crit); color: var(--crit); font-weight: 500; }
+.flag.chg { background: var(--changed-soft); border-color: var(--changed); color: var(--changed); }
+.slot { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.slot > .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.slot > .body { min-width: 0; }
+@media (max-width: 640px) { .slot { grid-template-columns: minmax(0, 1fr); } }
+.landed { background: var(--crit-soft); border-left: 3px solid var(--crit); padding: 8px 12px; }
+.landed strong { color: var(--crit); }
+.scroll { overflow-x: auto; }
+table { font: inherit; border-collapse: collapse; width: 100%; min-width: 620px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 4px 0; }
+td { vertical-align: top; padding: 5px 10px 5px 0; border-top: 1px solid var(--rule); }
+td.after.chg { color: var(--changed); font-weight: 500; }
+tr.same td { color: var(--muted); }
+.ev { font-family: var(--mono); white-space: nowrap; }
+.g1 { color: var(--ok); } .g2 { color: var(--changed); } .g3 { color: var(--crit); }
+.bar { display: flex; height: 18px; border: 1px solid var(--rule); background: var(--panel); }
+.bar span { display: block; height: 100%; }
+.seg-j { background: var(--changed); } .seg-p { background: var(--changed-soft); } .seg-t, .seg-d, .seg-g { background: var(--quiet); opacity: .55; }
+.seg-t { opacity: .8; } .seg-g { opacity: .3; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 13px; }
+.legend b { font-family: var(--mono); font-weight: 500; }
+.surface { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 16px; }
+.surface div { border-left: 2px solid var(--rule); padding-left: 8px; }
+.surface div.hit { border-color: var(--changed); }
+.surface div.none { color: var(--muted); }
+.surface .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: block; }
+ul.tight { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+details { border-top: 1px solid var(--rule); }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; padding: 5px 0; list-style-position: outside; }
+summary .where { font-family: var(--mono); font-size: 12.5px; }
+summary .why { color: var(--muted); }
+pre { margin: 4px 0 10px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--rule); overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.5; }
+.note { color: var(--muted); font-size: 13px; }
+svg text { font-family: var(--mono); font-size: 12px; fill: var(--fg); }
+svg .mut { fill: var(--muted); } svg .acc { fill: var(--changed); }
+svg .box { fill: var(--panel); stroke: var(--quiet); } svg .boxc { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 1.5; }
+svg .ln { stroke: var(--quiet); fill: none; stroke-width: 1.2; } svg .lnc { stroke: var(--changed); fill: none; stroke-width: 1.8; }
+svg .hd { fill: var(--quiet); } svg .hdc { fill: var(--changed); }
+footer { border-top: 1px solid var(--rule); padding-top: 10px; }
+
+.st { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.st.p { color: var(--ok); font-weight: 500; } .st.t, .st.i { color: var(--changed); } .st.o { color: var(--crit); font-weight: 500; }
+.landed.ok { background: var(--panel); border-color: var(--ok); } .landed.ok strong { color: var(--ok); }
+.landed.quiet { background: var(--panel); border-color: var(--quiet); } .landed.quiet strong { color: var(--fg); }
+.flag.ok { border-color: var(--ok); color: var(--ok); }
+</style>
+<div class="sheet">
+<header><div class="kicker">Acknowledges Nhfiam, 2024-03-30, issue 2697 · error message · <a href="https://github.com/pallets/click/pull/2728">PR 2728</a></div><h1>An invalid path&#x27;s error stays on one line when the path holds a newline</h1><p class="how">Why: A directory name holding a newline split the message across two lines</p><div class="flags"><span class="flag ok">ACK: 2 of 2 met</span><span class="flag ok">landed</span><span class="flag">reviewers on record: 0</span><span class="flag crit">needs you: 1</span><span class="flag crit">open: 2</span></div></header>
+<section class="slot"><div class="label">Intent met?</div><div class="body scroll"><table><thead><tr><th>The intent needs</th><th>Before</th><th>With this change</th><th></th></tr></thead><tbody><tr><td>&quot;is a directory&quot; shows a newline escaped</td><td>the newline is printed raw</td><td class="after chg">the newline prints as <code>\n</code></td><td><span class="st p">built</span> <span class="ev g1">●</span><div class="note">src/click/types.py:895</div></td></tr><tr><td>The other path messages do the same</td><td>they already use <code>!r</code></td><td class="after">unchanged</td><td><span class="st p">already met</span> <span class="ev g1">●</span><div class="note">src/click/types.py:878-922</div></td></tr></tbody></table></div></section>
+<section class="slot"><div class="label">Landed?</div><div class="body"><div class="landed ok"><strong>Yes.</strong> the head commit is an ancestor of origin/main at 08b803cf3; 0 of 3 files still match it <span class="ev g1">●</span></div></div></section>
+<section class="slot"><div class="label">Behaviour</div><div class="body scroll"><table><thead><tr><th>Case</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>directory <code>my</code> newline <code>dir</code>, <code>dir_okay=False</code></td><td>File &#x27;my↵dir&#x27; is a directory. (↵ is a real line break)</td><td class="after chg">File &#x27;my\ndir&#x27; is a directory.</td></tr><tr class="same"><td>a plain directory name</td><td>File &#x27;x&#x27; is a directory.</td><td class="after">File &#x27;x&#x27; is a directory.</td></tr></tbody></table></div></section>
+<section class="slot"><div class="label">Shape</div><div class="body"><div class="bar" role="img" aria-label="17 changed lines by kind"><span class="seg-j" style="width:11.765%"></span><span class="seg-t" style="width:70.588%"></span><span class="seg-d" style="width:17.647%"></span></div><div class="legend"><span><b>2</b> judgment, 1 file</span><span><b>12</b> tests and fixtures, 1 file</span><span><b>3</b> decision and docs, 1 file</span><span class="note">sum 17 of 17 changed lines</span></div></div></section>
+<section class="slot"><div class="label">Read these</div><div class="body"><details><summary><span class="where">src/click/types.py:895</span> <span class="why">the whole change to behaviour</span></summary><pre>                    _(&quot;{name} {filename!r} is a directory.&quot;).format(</pre></details><p class="note">1 line to read, as at <code>38c0579d7</code>.</p></div></section>
+<section class="slot"><div class="label">Surface</div><div class="body surface"><div class="hit"><span class="k">translation key</span>the translated string itself changed, so a catalog holding the old text no longer matches</div><div class="none"><span class="k">public API</span>unchanged</div></div></section>
+<section class="slot"><div class="label">Obligations</div><div class="body scroll"><table><thead><tr><th>The change must show that</th><th>Status</th><th>By</th></tr></thead><tbody><tr><td>The message uses the same <code>!r</code> form as its siblings</td><td><span class="st i">inspected</span></td><td>src/click/types.py:878-922</td></tr><tr><td>The new test asserts the escaped newline</td><td><span class="st i">inspected</span></td><td>tests/test_types.py:241-246</td></tr><tr><td>The new test fails on the old code and passes on the new</td><td><span class="st o">open</span></td><td>no CI check is on the pull request now; not run for this sheet</td></tr><tr><td>Windows shows the same result</td><td><span class="st o">open</span></td><td>the test is skipped on Windows</td></tr></tbody></table><p class="note" style="margin:6px 0 0"><span class="st p">proved</span>: a machine compared against a reference, as reported · <span class="st t">tested</span>: a named test and a green check or a recorded run; test body not read · <span class="st i">inspected</span>: the lines were read · <span class="st o">open</span>: not shown by anything</p></div></section>
+<section class="slot"><div class="label">Decide</div><div class="body"><ul class="tight"><li><strong>Accept</strong> the changed translation key</li></ul></div></section>
+<section class="slot"><div class="label">Check yourself</div><div class="body"><p class="note" style="margin:0 0 4px">Answer each from the sheet above, then open it.</p><details><summary>Is the intent right?</summary><p>Acknowledges Nhfiam, 2024-03-30, issue 2697.</p></details><details><summary>Did it land?</summary><p>Yes. the head commit is an ancestor of origin/main at 08b803cf3; 0 of 3 files still match it</p></details><details><summary>What could break?</summary><p>open: The new test fails on the old code and passes on the new; Windows shows the same result</p></details><details><summary>What must I do?</summary><p>accept the changed translation key</p></details></div></section>
+<footer class="note"><span class="ev g1">●</span> cited lines exist, or git was asked · <span class="ev g2">◐</span> a named test, with a green check or a recorded run · <span class="ev g3q">○</span> the author's statement only. Whether a citation supports its claim is the reader's to judge. Built 2026-11-30 from <code>e88c11239</code>..<code>38c0579d7</code>.</footer>
+</div>
+<!-- change-sheet data e96782a5ec2d6f4d139bb48769645c3713a746d780fbe8ced8d062bafd7eaecd page 0d16ee7db415a9cbc3268832236d3ee706a3a00becbf5705cb60a5e194a9e12b -->

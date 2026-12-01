@@ -1,0 +1,17 @@
+{
+ "change": {"repo": "click", "pr": 2730, "base": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a", "head": "bf1e8be90c46428f8bf8b45f295af80cfaf2e188", "default": "origin/main"},
+ "kind": "alters", "class": "help output",
+ "intent": {
+  "text": "Help shows the default a flag will really use, including one set by `default_map`",
+  "why": "Help named one default while the command used the other",
+  "source": {"who": "a-stangl", "date": "2023-11-11", "where": "issue 2632"},
+  "parts": [{"need": "An on/off flag's help follows `default_map`", "before": "help reads the decorator's default", "after": "help reads the resolved default", "status": "built", "mark": "checked", "source": "src/click/core.py:2799-2804"}]},
+ "buckets": {"judgment": ["src/click/core.py"], "tests": ["tests/test_defaults.py"], "docs": ["CHANGES.rst"]},
+ "behaviour": [{"case": "`--name/--no-name`, map sets true", "before": "default: no-name", "after": "default: name"},
+               {"case": "`--name/--no-name`, no map", "before": "default: no-name", "after": "default: no-name"}],
+ "read": [{"lines": "src/click/core.py:2799-2804", "why": "one name changed: `self.default` became `default_value`"}],
+ "obligations": [
+  {"claim": "The test covers help with and without a map", "status": "inspected", "lines": "tests/test_defaults.py:64-86"},
+  {"claim": "The new test fails on the old code and passes on the new", "status": "open", "missing": "no CI check is on the pull request now; not run for this sheet"}],
+ "decide": [{"verb": "review", "what": "the one changed line"}]
+}

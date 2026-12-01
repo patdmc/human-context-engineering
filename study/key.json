@@ -1,0 +1,49 @@
+{
+ "read": "2026-11-30",
+ "note": "SPOILERS. Not for sheet authors or readers. Defects are as a later pull request states them; none was reproduced here. A control is one with no later click issue or fix cross-referencing it on GitHub: absence of a known defect, not proof of none.",
+ "defects": [
+  {
+   "pr": 1609,
+   "fixed_by": 2333,
+   "defect": "The program name in usage is wrong inside Shiv and PEX zipapps, where __package__ is an empty string rather than None"
+  },
+  {
+   "pr": 2248,
+   "fixed_by": 2550,
+   "defect": "Raising an error for multiple=True with flags breaks valid existing uses"
+  },
+  {
+   "pr": 2934,
+   "fixed_by": 2940,
+   "defect": "A File option or argument reading stdin aborts under CliRunner at end of input",
+   "note": "2940 names commit 262bdf0, the merge commit of 2934"
+  },
+  {
+   "pr": 2969,
+   "fixed_by": 3653,
+   "defect": "ANSI styling in prompt() and confirm() is no longer stripped when it should be (fix title: Strip ANSI from confirm() and prompt(); closes 3572)"
+  },
+  {
+   "pr": 3126,
+   "fixed_by": 3504,
+   "defect": "Fish completion is broken by the new handling of help strings (3502); the fix reverts this change"
+  }
+ ],
+ "controls": [
+  {
+   "pr": 2365
+  },
+  {
+   "pr": 2417
+  },
+  {
+   "pr": 2421
+  },
+  {
+   "pr": 2935
+  },
+  {
+   "pr": 3058
+  }
+ ]
+}

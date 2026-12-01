@@ -1,0 +1,86 @@
+{
+ "repo": "https://github.com/pallets/click",
+ "read": "2026-11-30",
+ "prs": [
+  {
+   "pr": 1609,
+   "title": "detect program name with python -m",
+   "merged": "2020-08-06",
+   "base": "82ca854f587af919789a9baae9a732fe0ce0052c",
+   "head": "faaec8294eb819e9f8e6f568ae81b711a861ebbe",
+   "merge": "6c1eabae3bc08fba81f8b18f8a9111a93f2b0107"
+  },
+  {
+   "pr": 2248,
+   "title": "Disallow use of is_flag and multiple in options",
+   "merged": "2022-04-28",
+   "base": "afdfb120fff5cb5f8d0184d411369f5dddaed5b3",
+   "head": "daa2d8e44332f66f09be83a9872218fde318bb8d",
+   "merge": "5fd87bdf80ed450334b37344f6c99890c217d3db"
+  },
+  {
+   "pr": 2365,
+   "title": "Fix metavar for Choice options when show_choices=False",
+   "merged": "2024-11-02",
+   "base": "02046e7a19480f85fff7e4577486518abe47e401",
+   "head": "f7d98feecb91701dceaa0ff2574c854b321403f8",
+   "merge": "1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a"
+  },
+  {
+   "pr": 2417,
+   "title": "Fix parameterless command with custom class",
+   "merged": "2023-06-30",
+   "base": "e4066e1f325088ee42ae7bc0bc6c2e47533ff2c3",
+   "head": "7ed114f89a5997736c372faa0fa3b12d2bba377a",
+   "merge": "6ae94287ef5aac3b0dc7c37706548f32e5994d3b"
+  },
+  {
+   "pr": 2421,
+   "title": "Fix return value and type signature of `shell_completion.add_completion_class` function",
+   "merged": "2023-05-08",
+   "base": "eb1d760fb433d08278816d7ba49477ce86b691a7",
+   "head": "cc9a52c4d3c645be1fa7817986bf277773639f5a",
+   "merge": "e002dbc40ceb6a7e78dbe5e5868744690ba3120f"
+  },
+  {
+   "pr": 2934,
+   "title": "Raise an exception on end of input in CliRunner",
+   "merged": "2025-05-20",
+   "base": "cfa6f4ad3e0078db43f866246b483544afa33ed3",
+   "head": "80efdf6c10c51884416d11b3b575f61157af77fa",
+   "merge": "262bdf02288daf9a37b9e815b44acafd62b5c6fe"
+  },
+  {
+   "pr": 2935,
+   "title": "fix shell completion for nested groups",
+   "merged": "2025-05-20",
+   "base": "884af5c20fdc95c9c7352df35c37273391464fb9",
+   "head": "7c575d6b466a1e594d5d6df8f0a1c11d7359a821",
+   "merge": "b7cf06970e40a3144eb963ff34ed7c38934afb40"
+  },
+  {
+   "pr": 2969,
+   "title": "Fix readline backspace/line-wrapping on linux",
+   "merged": "2026-04-29",
+   "base": "25edc1e31360efba4f64c8c3c540bbbcfb7876da",
+   "head": "6677867c207025465db42eda02013e86cbb014d4",
+   "merge": "2468b70997a6ec27ced4b4867954c90da3f92075"
+  },
+  {
+   "pr": 3058,
+   "title": "Forward exception information to resources registered in a context",
+   "merged": "2025-09-12",
+   "base": "16fe802a3f96c4c8fa3cd382f1a7577fda0c5321",
+   "head": "f2cae7ae997cd32311cab3dede4c2b89fe05e191",
+   "merge": "36deba8a95a2585de1a2aa4475b7f054f52830ac"
+  },
+  {
+   "pr": 3126,
+   "title": "Fix: Ensure fish completion handles multiline help strings correctly",
+   "merged": "2026-04-29",
+   "base": "c69643b60cf971cd5d8e5d3902632807ceab9b8f",
+   "head": "8e1c9170168fcdb67f867df88d16e498673e26f3",
+   "merge": "19fd4d6e18bc9fce451f92f422696b11169faa57"
+  }
+ ]
+}

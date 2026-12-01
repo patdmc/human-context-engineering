@@ -11,6 +11,9 @@ Context engineering chooses what a model is given so it can act. This repository
 | `plugin/skills/change-sheet/` | One change on one screen: intent first, met or not, what to read |
 | `knowledge/` | The method, one topic per file. The one source for every skill's `references/` |
 | `overlays/` | One author's rules, in their words, dated. `overlays/pat/` is the first |
+| `examples/change-sheet/` | Two sheets for public pull requests, as data and as built |
+| `study/` | A reader test: the pull requests, the answer key, the protocol. Not yet run |
+| `tests/` | `python3 -m unittest discover tests` |
 | `tools/sync_references.py` | Copies `knowledge/` into each skill's `references/`; `--check` reports drift |
 
 ## Skills
@@ -20,7 +23,9 @@ Context engineering chooses what a model is given so it can act. This repository
 | `drawing-sheet` | A repository, doc, deck, recording or decision | A "why" page: headline, scale sheet, one drawing in several states, lenses, notes with links |
 | `change-sheet` | A pull request, branch or commit range | One screen: intent, intent met, landed, behaviour, mechanism, shape, read these, obligations, decide |
 
-Each skill folder holds `SKILL.md` (the procedure), `references/` (generated from `knowledge/`) and `assets/` (styles, script, helpers, a starter, and `check.py`).
+`change-sheet` is built from JSON by `assets/sheet.py`, which takes line counts, landed status and excerpts from git and refuses a claim whose cited lines, file or test name do not exist. Whether they support the claim, and whether a recorded run happened, is for a person to judge.
+
+Each skill folder holds `SKILL.md` (the procedure), `references/` (generated from `knowledge/`) and `assets/` (styles, scripts, and `check.py`).
 
 ## Overlays
 
@@ -42,7 +47,7 @@ Claude Desktop: publish `plugin/` to the organization library from Claude Code, 
 
 1. Edit the file in `knowledge/`.
 2. Run `python3 tools/sync_references.py`.
-3. Build the starter (`assets/starter_build.py`) and run its skill's `assets/check.py` on the result.
+3. Run the tests. Build the starter (`assets/starter_build.py`) and run its skill's `assets/check.py` on the result.
 
 A correction from an author goes into their overlay first, dated. A rule that proves general moves to `knowledge/`.
 
