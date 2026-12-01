@@ -48,6 +48,7 @@ Pat McCarthy's rules and conventions, in his words where quoted, with the date h
 - 2026-11-21: a system cannot be shown, only projected, "and the projection you choose to show says a lot about what is important"
 - 2026-11-21: C4 diagrams "still kinda miss the point"; the record belongs underneath
 - 2026-11-21: progressive disclosure with interactive diagrams "puts the pacing into the reader's hands"
+- 2026-12-01: "the legend belongs above the diagram"
 - 2026-11-21: a grey-on-beige drawing "feels like a diagram designed to shut down an argument rather than inform a reader"
 
 ## Colour
@@ -57,6 +58,7 @@ Pat McCarthy's rules and conventions, in his words where quoted, with the date h
 - 2026-11-21: "The features map to the machines, they should be the same color"
 - A pattern is coloured the same on both sides
 - One scheme across all his diagrams
+- 2026-12-01: small dark text on lilac-filled boxes "is hard to read". Interpretation: text sits on the page ground, and the kind shows as an outline
 
 ## Labels
 
