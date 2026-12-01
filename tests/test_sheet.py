@@ -140,6 +140,67 @@ class Build(Base):
         self.assertEqual(page.count(" hidden>"), 4)
         self.assertLess(page.index(">Check yourself<"), page.index(">Decide<"))
 
+    def body(self, f=None):
+        r = sheet.Repo(self.d)
+        f = f or sheet.facts(r, self.data["change"], True)
+        self.assertEqual(sheet.build(self.data, r, f, "x")[1], [])
+        return sheet.describe(self.data, r, f)
+
+    def test_description_puts_what_is_open_and_asked_before_the_rest(self):
+        b = self.body()
+        order = [b.index(x) for x in ("f tells", "### Not built", "### Not shown to work", "### What I need from you", "### What changes", "### Where the judgment is", "<details>")]
+        self.assertEqual(order, sorted(order))
+        self.assertIn("- **d**: m", b)
+        self.assertIn("What supports the rest: 1 tested", b)
+        self.assertIn("4 changed lines: 2 judgment, 2 tests and fixtures", b)
+        self.assertNotIn("**d**", b[b.index("<details>"):])
+
+    def test_description_neutralises_markdown_html_and_mentions(self):
+        self.data["intent"]["text"] = "x\n# head <img src=q> @someone [a](http://b) **bold** `@kept`"
+        self.data["decide"][0]["what"] = "![p](http://t/x.png)</details>"
+        b = self.body()
+        for bad in ("\n# head", "<img", "@someone", "[a](", "![p](", "**bold**", "what</details>"):
+            self.assertNotIn(bad, b)
+        self.assertIn("`@kept`", b)
+        self.assertEqual(b.count("</details>"), 1)
+
+    def test_description_cannot_close_an_issue(self):
+        for t in ("fixes #1", "Fix: #1", "closed o/r#1", "Resolves https://github.com/o/r/issues/1", "close #1"):
+            self.assertNotRegex(sheet.M(t), r"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\b")
+            self.assertIn("1", sheet.M(t))
+        self.assertEqual(sheet.M("fixes the bug"), "fixes the bug")
+
+    def test_description_says_so_when_nothing_is_open_or_asked_for(self):
+        self.data["obligations"].pop()
+        self.data["intent"] = {"text": "t"}
+        b = self.body()
+        self.assertIn("Nothing is recorded as open.", b)
+        self.assertIn("No request for this is on record.", b)
+
+    def test_description_of_a_preserving_change(self):
+        self.data["kind"] = "preserves"
+        del self.data["obligations"], self.data["behaviour"]
+        self.assertIn("no comparison run is on record", self.body())
+        self.data["validation"] = {"command": "c", "inputs": "i", "old": "1", "new": "2", "result": "r", "differences": 0}
+        b = self.body()
+        self.assertIn("Nothing is recorded as open.", b)
+        self.assertIn("0 differences, as reported by the author", b)
+
+    def test_description_links_to_the_commit_on_github_only(self):
+        self.assertIn("`app.py:1-2` w", self.body())
+        self.git("remote", "add", "origin", "git@github.com:o/r.git")
+        r = sheet.Repo(self.d)
+        self.assertEqual(sheet.blob_url(r, "abc", "a b.py:1-2"), "https://github.com/o/r/blob/abc/a%20b.py#L1-L2")
+
+    def test_description_is_refused_like_the_sheet(self):
+        j, o = os.path.join(self.d, "s.json"), os.path.join(self.d, "b.md")
+        self.data["read"][0]["lines"] = "app.py:99"
+        with open(j, "w") as h:
+            json.dump(self.data, h)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sheet.main(["describe", j, "-o", o, "--offline"]), 1)
+        self.assertFalse(os.path.exists(o))
+
     def test_refusals(self):
         for text, change in [
             ("in no bucket", lambda d: d["buckets"].pop("tests")),

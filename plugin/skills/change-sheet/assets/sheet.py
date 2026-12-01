@@ -3,6 +3,7 @@
 
     sheet.py facts  --repo R --base B --head H [--default D] [--pr N] [--offline]
     sheet.py build  sheet.json [-o page.html] [--offline]
+    sheet.py describe sheet.json [-o body.md] [--offline]     the same data as a pull request description
     sheet.py verify sheet.json page.html      was the page edited by hand, or built from other data?
 
 The data may not state: line counts, whether it landed, the ack count, the review count, excerpts.
@@ -11,6 +12,7 @@ Needs Python 3.9+, git, and gh only when a pull request number is given.
 """
 import argparse, datetime, fnmatch, hashlib, html, json, os, re, subprocess, sys
 import xml.etree.ElementTree as ET
+from urllib.parse import quote
 
 ASSETS = os.path.dirname(os.path.abspath(__file__))
 BUCKETS = ("judgment", "plumbing", "tests", "docs", "generated")
@@ -528,6 +530,90 @@ def build(data, repo, f, today):
     return page, P
 
 
+# ---- pull request description ------------------------------------------------
+
+def M(s):
+    """Escape for GitHub Markdown on one line, keeping `code`. It must not notify anyone, close an issue, or add an image."""
+    out = []
+    for i, part in enumerate(re.split(r"`([^`]+)`", " ".join(str(s).split()))):
+        if i % 2:
+            out.append("`%s`" % part)
+        else:
+            part = re.sub(r"([\\*_\[\]~|`])", r"\\\1", part)
+            part = part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("$", "&#36;")
+            # "fixes #1" in a pull request body closes the issue on merge; the text should only link it.
+            part = re.sub(r"(?i)\b(clos|fix|resolv)(?=(?:e[sd]?|e?s|ed)?:?\s+\S*(?:#\d|/issues/\d))", "\\1\u200b", part)
+            part = re.sub(r"^([#+\-]|\d+[.)])", r"\\\1", part)
+            out.append(re.sub(r"@(?=\w)", "@\u200b", part))
+    return "".join(out)
+
+
+def blob_url(repo, sha, cite_text):
+    """A GitHub permalink to path:first-last, or None when origin is not GitHub."""
+    p = run(["git", "remote", "get-url", "origin"], repo.path)
+    m = re.match(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([\w.-]+/[\w.-]+?)(?:\.git)?/?$", p.stdout.decode().strip())
+    c = re.match(r"(.+):(\d+)(?:-(\d+))?$", cite_text)
+    if not m or not c:
+        return None
+    return "https://github.com/%s/blob/%s/%s#L%s%s" % (m.group(1), sha, quote(c.group(1)), c.group(2), "-L" + c.group(3) if c.group(3) else "")
+
+
+def describe(data, repo, f):
+    """Markdown for a pull request body. Call only when build() found no problems."""
+    L, head, intent = [], f["head"], data["intent"]
+    src = intent.get("source")
+
+    def at(text):
+        u = blob_url(repo, head, text)
+        return "[`%s`](%s)" % (text, u) if u else "`%s`" % text
+
+    L += ["**%s**" % M(intent["text"]), ""]
+    if intent.get("why"):
+        L += [M(intent["why"]) + ".", ""] if not intent["why"].rstrip().endswith((".", "?", "!")) else [M(intent["why"]), ""]
+    L += ["Asked by %s, %s, %s." % (M(src["who"]), M(src["date"]), M(src["where"])) if src else "No request for this is on record.", ""]
+    missing = [p for p in intent.get("parts") or [] if p["status"] == "not built"]
+    if missing:
+        L += ["### Not built", ""] + ["- " + M(p["need"]) for p in missing] + [""]
+
+    claims = data.get("obligations") or []
+    opens = [(o["claim"], o["missing"]) for o in claims if o["status"] == "open"]
+    v = data.get("validation")
+    if data["kind"] == "preserves":
+        if not v:
+            opens.append(("Old and new behave the same", "no comparison run is on record"))
+        elif v["differences"]:
+            opens.append(("Old and new behave the same", "%d differences" % v["differences"]))
+    L += ["### Not shown to work", ""] + (["- **%s**: %s" % (M(a), M(b)) for a, b in opens] or ["Nothing is recorded as open."]) + [""]
+    L += ["### What I need from you", ""] + ["- **%s** %s" % (d["verb"].capitalize(), M(d["what"])) for d in data["decide"]] + [""]
+
+    if data.get("behaviour"):
+        L += ["### What changes", ""]
+        L += ["- %s: %s → %s" % (M(b["case"]), M(b["before"]), M(b["after"])) for b in data["behaviour"] if b["before"] != b["after"]]
+        L += ["- Unchanged: %s" % M(b["case"]) for b in data["behaviour"] if b["before"] == b["after"]] + [""]
+    hits = [a for a in data.get("surface") or [] if a.get("change")]
+    if data.get("widens") or hits:
+        L += ["### Beyond this change", ""] + (["- " + M(data["widens"])] if data.get("widens") else []) + ["- **%s**: %s" % (M(a["area"]), M(a["change"])) for a in hits] + [""]
+    if data.get("read"):
+        L += ["### Where the judgment is", ""] + ["- %s %s" % (at(r["lines"]), M(r["why"])) for r in data["read"]] + [""]
+
+    held = [o for o in claims if o["status"] != "open"]
+    if held or v:
+        n = {s: sum(o["status"] == s for o in held) for s in ("proved", "tested", "inspected")}
+        what = ", ".join("%d %s" % (k, s) for s, k in n.items() if k) or "one comparison run"
+        L += ["<details><summary>What supports the rest: %s</summary>" % what, ""]
+        for o in held:
+            by = at(o["lines"]) if o["status"] == "inspected" else "%s in `%s`%s" % (
+                "`%s`" % o["test"]["name"], o["test"]["file"], ", CI check %s green when written" % M(o["test"]["ci"]) if o["test"].get("ci") else ", run by the author: " + M(o["test"]["ran"])) if o["status"] == "tested" else "%s, against %s" % (M(o["run"]), M(o["reference"]))
+            L.append("- %s: %s, %s" % (M(o["claim"]), o["status"], by))
+        if v:
+            L.append("- Ran %s on %s, %s against %s: %s, %d differences, as reported by the author" % tuple([M(v[k]) for k in ("command", "inputs", "old", "new", "result")] + [v["differences"]]))
+        L += ["", "</details>", ""]
+    counts = partition(f["files"], data["buckets"], [])
+    L.append("<sub>%d changed lines: %s. Counted from git at %s; a later push makes this out of date. Cited lines and test names exist; whether they support a claim is yours to judge.</sub>" % (
+        f["total"], ", ".join("%d %s" % (k, NAMES.get(b, b)) for b, (k, fs) in counts.items() if fs), head[:9]))
+    return "\n".join(L) + "\n"
+
+
 def stamp(page, raw):
     return page + "<!-- change-sheet data %s page %s -->\n" % (hashlib.sha256(raw).hexdigest(), hashlib.sha256(page.encode()).hexdigest())
 
@@ -545,7 +631,11 @@ def main(argv=None):
     b.add_argument("data")
     b.add_argument("-o", "--out")
     b.add_argument("--repo", help="override change.repo, when the clone is somewhere else")
-    for x in (a, b):
+    d = sub.add_parser("describe")
+    d.add_argument("data")
+    d.add_argument("-o", "--out")
+    d.add_argument("--repo", help="override change.repo")
+    for x in (a, b, d):
         x.add_argument("--offline", action="store_true", help="do not consult the remote or gh; the sheet says so")
     v = sub.add_parser("verify")
     v.add_argument("data")
@@ -591,6 +681,15 @@ def main(argv=None):
         print("\n".join("PROBLEM: " + p for p in problems))
         print("nothing written: %d problems" % len(problems))
         return 1
+    if n.cmd == "describe":
+        body = describe(data, repo, f)
+        if not n.out:
+            sys.stdout.write(body)
+            return 0
+        with open(n.out, "w", encoding="utf-8", newline="") as h:
+            h.write(body)
+        print("wrote %s; %d words; %d lines changed" % (n.out, len(body.split()), f["total"]))
+        return 0
     out = n.out or os.path.splitext(n.data)[0] + ".html"
     with open(out, "w", encoding="utf-8", newline="") as h:
         h.write(stamp(page, raw))

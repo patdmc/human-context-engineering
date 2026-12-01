@@ -90,6 +90,12 @@ No browser → say the sheet was not rendered.
 
 Private artifact; sharing is the user's. Report the link, the ack count, whether it landed, every open obligation, and anything the sheet could not establish.
 
+## Pull request description
+
+Asked for one, or opening the pull request: `python3 assets/sheet.py describe <name>.json -o body.md`. Same data, same refusals. Never edit the Markdown; change the data. Post it only when asked (`gh pr edit <n> --body-file body.md`), after showing it and what it would replace. A push after that makes it out of date: rebuild. It links issues and never closes one.
+
+It holds what a reader cannot get from the diff: the need, what is not shown to work, what is asked of them, what changes, where the judgment is. No walk through the diff, and no file-by-file summary.
+
 ## What needs Claude Code
 
 Reading a pull request, its diff and its CI needs a shell with `gh`. In Claude Desktop without one: `sheet.py` cannot run. Give the slots as text from the pasted diff, and mark every status the author's statement only.
