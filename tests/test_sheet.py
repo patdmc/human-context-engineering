@@ -134,6 +134,12 @@ class Build(Base):
         self.assertIn("&lt;small&gt;", page)
         self.assertIn("open: 1", page)
 
+    def test_the_reader_answers_before_the_answer_shows_and_before_deciding(self):
+        page, _ = self.go()
+        self.assertEqual(page.count('<button type="button" disabled'), 4)
+        self.assertEqual(page.count(" hidden>"), 4)
+        self.assertLess(page.index(">Check yourself<"), page.index(">Decide<"))
+
     def test_refusals(self):
         for text, change in [
             ("in no bucket", lambda d: d["buckets"].pop("tests")),

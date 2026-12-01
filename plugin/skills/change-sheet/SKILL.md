@@ -38,8 +38,8 @@ Rules live in `references/` beside this file. Read `intent-ladder.md`, `change-a
 | Read these | The few places worth a person's time, with the lines | Total lines stated; pinned to a commit |
 | Surface | What the change touches outside itself | "Unchanged" stated for the rest |
 | Obligations | Each claim: proved, tested, inspected, open | Open is a finding, not a failure to hide |
+| Check yourself | Four questions the reader answers from memory, before deciding | The answer shows only after the reader writes one |
 | Decide | What is asked of the reader | Verbs: review, record, accept |
-| Check yourself | Four questions answered from the sheet | Is the intent right, did it land, what could break, what must I do |
 
 Behaviour-preserving change (an upgrade, a port, a refactor) → it needs validation, not review: replace Obligations with the comparison run, old against new on the same inputs.
 

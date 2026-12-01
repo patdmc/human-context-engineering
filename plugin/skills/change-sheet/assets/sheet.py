@@ -32,6 +32,14 @@ SVG_TAGS = {"svg", "g", "rect", "text", "tspan", "line", "path", "circle", "elli
 SVG_ATTRS = {"viewBox", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "dx", "dy", "width", "height",
              "d", "points", "class", "text-anchor", "transform", "role", "aria-label", "stroke-dasharray"}
 
+# An answer is shown only after one is written: recalling tests understanding, reading the answer does not.
+ASK = """<script>document.querySelectorAll('.ask').forEach(function (d) {
+  var t = d.querySelector('textarea'), b = d.querySelector('button'), a = d.querySelector('p');
+  t.addEventListener('input', function () { b.disabled = !t.value.trim(); });
+  b.addEventListener('click', function () { a.hidden = false; t.readOnly = true; b.disabled = true; });
+});</script>"""
+
+
 class Bad(Exception):
     pass
 
@@ -499,15 +507,15 @@ def build(data, repo, f, today):
             '<p class="note" style="margin:6px 0 0"><span class="st p">proved</span>: a machine compared against a reference, as reported · <span class="st t">tested</span>: a named test and a green check or a recorded run; test body not read · <span class="st i">inspected</span>: the lines were read · <span class="st o">open</span>: not shown by anything</p>', True))
     if opens:
         out[0] = out[0].replace("</div></header>", flag("open: %d" % len(opens), "crit") + "</div></header>")
-    out.append(slot("Decide", '<ul class="tight">%s</ul>' % "".join("<li><strong>%s</strong> %s</li>" % (
-        E(str(d.get("verb")).capitalize()), E(need(d, "what", "decide[%d]" % i, P))) for i, d in enumerate(decide))))
-
     ck = data.get("check") or {}
     qa = [("Is the intent right?", ck.get("intent") or (ack + ".")), ("Did it land?", "%s %s" % (lead, f["evidence"])),
           ("What could break?", "; ".join(filter(None, [ck.get("break"), "open: " + "; ".join(opens) if opens else ""])) or "Nothing is recorded as open."),
           ("What must I do?", "; ".join("%s %s" % (d.get("verb"), d.get("what")) for d in decide))]
-    out.append(slot("Check yourself", '<p class="note" style="margin:0 0 4px">Answer each from the sheet above, then open it.</p>' +
-                    "".join("<details><summary>%s</summary><p>%s</p></details>" % (E(q), E(a)) for q, a in qa)))
+    out.append(slot("Check yourself", '<p class="note" style="margin:0 0 4px">From memory, before you decide. Write an answer to compare it. Nothing you write is saved or sent.</p>' +
+                    "".join('<div class="ask"><label for="q%d">%s</label><textarea id="q%d" rows="2"></textarea><button type="button" disabled aria-controls="a%d">Compare</button><p id="a%d" hidden>%s</p></div>' % (
+                        i, E(q), i, i, i, E(a)) for i, (q, a) in enumerate(qa)) + ASK))
+    out.append(slot("Decide", '<ul class="tight">%s</ul>' % "".join("<li><strong>%s</strong> %s</li>" % (
+        E(str(d.get("verb")).capitalize()), E(need(d, "what", "decide[%d]" % i, P))) for i, d in enumerate(decide))))
     out.append('<footer class="note"><span class="ev g1">●</span> cited lines exist, or git was asked · <span class="ev g2">◐</span> a named test, with a green check or a recorded run · '
                '<span class="ev g3q">○</span> the author\'s statement only. Whether a citation supports its claim is the reader\'s to judge. Built %s from <code>%s</code>..<code>%s</code>.</footer>' % (
                    today, f["base"][:9], head[:9]))

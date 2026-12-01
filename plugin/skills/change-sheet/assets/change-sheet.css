@@ -72,3 +72,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 10px; }
 .landed.ok { background: var(--panel); border-color: var(--ok); } .landed.ok strong { color: var(--ok); }
 .landed.quiet { background: var(--panel); border-color: var(--quiet); } .landed.quiet strong { color: var(--fg); }
 .flag.ok { border-color: var(--ok); color: var(--ok); }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 6px 0; }
+.ask label, .ask p { grid-column: 1 / -1; margin: 0; } .ask p { color: var(--muted); } .ask [hidden] { display: none; }
+.ask textarea { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--rule); padding: 5px 8px; resize: vertical; width: 100%; min-width: 0; }
+.ask button { font: inherit; color: var(--changed); background: none; border: 1px solid var(--changed); padding: 5px 12px; cursor: pointer; } .ask button:disabled { color: var(--muted); border-color: var(--rule); cursor: default; }
+.ask textarea:focus-visible, .ask button:focus-visible { outline: 2px solid var(--changed); outline-offset: 1px; }
