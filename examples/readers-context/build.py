@@ -12,11 +12,11 @@ def mins(l): m=round(l*60/LOCH); return "%d min"%m if m<120 else "%d h %d min"%(
 cost=hb([("Google's median, 24 lines",24,mins(24),"b2"),("Lucent's median, 263",263,mins(263),"b2"),("One agent commit, 970",970,mins(970),"b1")],970,w=470,lab=190)
 know=hb([(a,base+g,"%.2f"%(base+g)+("" if s else " no detectable gain"),"b1" if i==0 else "b2" if s else "b0") for i,(a,g,s) in enumerate(G)],1.0)
 size=hb([("Small change",59,"59%","b2"),("Large change",35,"35%","b1")],100)
-pos=hb([("Shown first",1,"1","b2"),("Shown last",.36,"0.36","b1"),("Other defect, last",0,"no effect found","b0")],1)
+pos=hb([(a,100*k/n,"%d%% (%d of %d)"%(round(100*k/n),k,n),c) for a,k,n,c in (("Defect A, first file",34,56,"b2"),("Defect A, last file",18,50,"b1"),("Defect B, first file",26,50,"b0"),("Defect B, last file",24,56,"b0"))],100)
 # practice: machine, person, evidence kind, what is known
 P=[
 ("Token budget","Say what there is to read before asking for it, and keep one change small","t","Reviewers found more of the seeded defects in the small change."),
-("What matters goes where it is not lost","Put the part that decides first, not in file order","t","For one kind of defect, last place cost 64% of the odds of finding it; for the other, no effect."),
+("What matters goes where it is not lost","Put the part that decides first, not in file order","t","For one defect, 61% found it in the first file and 36% in the last. For the other, no detectable difference."),
 ("Progressive disclosure","Open in place, at the reader's pace, with one sentence on each closed part saying what is at stake","e","Titles alone were skipped often. With a one-sentence preview, fewer were. Neither detectably raised comprehension (48 readers, a privacy policy)."),
 ("Forced into context","A script puts open obligations, irreversible steps and unmet intent on the page, whatever the reader opens","m","Reasoning: it does not rely on anyone knowing to ask."),
 ("Evals","Before approving, say what the change does and what could break, from memory, after a gap","e","A delayed summary more than doubled how well people judged their own understanding. Reading questions with their answers did nothing detectable."),
@@ -32,7 +32,7 @@ SRC=[
 (1,"Sadowski et al. 2018, ICSE-SEIP (Google)","https://doi.org/10.1145/3183519.3183525","Median change 24 lines, and 263 at Lucent as it cites from Rigby and Bird. What they do, not what is best"),
 (1,"Cowan 2010, Current Directions","https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/","3 to 5 meaningful items in young adults. Expertise changes what counts as one item"),
 (0,"Baum, Schneider and Bacchelli 2019, EMSE","https://doi.org/10.1007/s10664-018-9676-8","59% and 35% of seeded defects, 50 people. The small change always came first, so order is mixed in"),
-(1,"Fregnan et al. 2022, ESEC/FSE","https://arxiv.org/abs/2208.04259","64% lower odds for one of two defects, 106 people, one change"),
+(1,"Fregnan et al. 2022, ESEC/FSE","https://arxiv.org/abs/2208.04259","34 of 56 against 18 of 50 for one defect; no detectable difference for the other. 106 people, one change; the paper reports 64% lower odds"),
 (1,"Yang et al., metacomprehension meta-analysis","https://discovery.ucl.ac.uk/10150804/","115 studies, 15,889 people: 0.178 unaided, gains as drawn. Student texts, not code. Another meta-analysis found no gain from self-explaining"),
 (1,"Collapsible privacy policy study, 2026 preprint","https://arxiv.org/abs/2603.13747","48 people, eye tracking"),
 (1,"Tufano et al. 2024 preprint","https://arxiv.org/abs/2411.11401","29 professionals, 72 reviews"),
@@ -69,7 +69,7 @@ ul{margin:8px 0 0;padding-left:18px;max-width:62em;display:grid;gap:6px}details{
 <p class="lead">The premise: machines can write faster than people can judge, and judging is the part left to people. So lay the work out for the reader.</p>
 <div class="four">
 <div><h3>What a change costs the person who reads it</h3><p>Time to review each one with care, at 200 lines an hour, the rate one study found effective.</p>@LINES<p style="margin-top:8px">The last is a real commit in this project, written by an agent. The times are arithmetic; nobody was timed, and the rate may not hold for hours on end.</p></div>
-<div><h3>More at once, less found</h3><p>Share of planted defects found, 50 people. The small change always came first.</p>@SIZE<h3 style="margin-top:14px">Later, less found</h3><p>Odds of finding a defect by the place of its file, first = 1. 106 people, two kinds of defect.</p>@POS</div>
+<div><h3>More at once, less found</h3><p>Share of planted defects found, 50 people. The small change always came first.</p>@SIZE<h3 style="margin-top:14px">The same defect, in a later file: less found</h3><p>One five-file change holding two defects. One group saw A's file first and B's last; the other, the reverse. Share who found each. The difference for B is too small to tell from chance.</p>@POS</div>
 <div><h3>People judge their own understanding poorly</h3><p>How well a reader's sense of what they understood matches what they did. 1 would be perfect. 115 studies of reading; the bars below the first add each measured gain to it.</p>@KNOW</div>
 <div><h3>The layout people liked most was read in the most pieces</h3><p>A privacy policy, 48 people, eyes tracked.</p><table><thead><tr><th>Layout</th><th>Liked</th><th>Reading</th></tr></thead><tbody><tr><td>All shown</td><td>least</td><td>attention fell away later on</td></tr><tr><td>Closed, titles only</td><td><b>most</b></td><td><b class="open">frequent skipping, most fragmented</b></td></tr><tr><td>Closed, one sentence each</td><td>middle</td><td>more coherent, fewer skips</td></tr></tbody></table><p style="margin-top:8px">No difference in comprehension was detected.</p></div>
 </div>
