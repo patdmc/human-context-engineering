@@ -1,0 +1,21 @@
+{
+ "change": {"repo": "click", "pr": 2728, "base": "e88c11239971d309744fd3f9139259f64787f45a", "head": "38c0579d72e42997d78df76abab7d4642ea5239f", "default": "origin/main"},
+ "kind": "alters", "class": "error message",
+ "intent": {
+  "text": "An invalid path's error stays on one line when the path holds a newline",
+  "why": "A directory name holding a newline split the message across two lines",
+  "source": {"who": "Nhfiam", "date": "2024-03-30", "where": "issue 2697"},
+  "parts": [{"need": "\"is a directory\" shows a newline escaped", "before": "the newline is printed raw", "after": "the newline prints as `\\n`", "status": "built", "mark": "checked", "source": "src/click/types.py:895"},
+            {"need": "The other path messages do the same", "before": "they already use `!r`", "after": "unchanged", "status": "already met", "mark": "checked", "source": "src/click/types.py:878-922"}]},
+ "buckets": {"judgment": ["src/click/types.py"], "tests": ["tests/test_types.py"], "docs": ["CHANGES.rst"]},
+ "behaviour": [{"case": "directory `my` newline `dir`, `dir_okay=False`", "before": "File 'my↵dir' is a directory. (↵ is a real line break)", "after": "File 'my\\ndir' is a directory."},
+               {"case": "a plain directory name", "before": "File 'x' is a directory.", "after": "File 'x' is a directory."}],
+ "read": [{"lines": "src/click/types.py:895", "why": "the whole change to behaviour"}],
+ "surface": [{"area": "translation key", "change": "the translated string itself changed, so a catalog holding the old text no longer matches"}, {"area": "public API"}],
+ "obligations": [
+  {"claim": "The message uses the same `!r` form as its siblings", "status": "inspected", "lines": "src/click/types.py:878-922"},
+  {"claim": "The new test asserts the escaped newline", "status": "inspected", "lines": "tests/test_types.py:241-246"},
+  {"claim": "The new test fails on the old code and passes on the new", "status": "open", "missing": "no CI check is on the pull request now; not run for this sheet"},
+  {"claim": "Windows shows the same result", "status": "open", "missing": "the test is skipped on Windows"}],
+ "decide": [{"verb": "accept", "what": "the changed translation key"}]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Change Sheet Examples</title><meta name="description" content="Worked change sheets for public pull requests."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>
+/* Layout: the sheet's own instrument style. Label rail on the left, content on the right, the example itself as the hero. */
+:root { --bg:#f7f8f6; --panel:#fff; --fg:#1b211f; --muted:#5b6560; --rule:#d9dedb; --changed:#0b6e8a; --soft:#dcecf1; --crit:#b3261e; --ok:#2f6b3c;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121615; --panel:#1a1f1e; --fg:#e6ebe8; --muted:#98a39e; --rule:#2f3735; --changed:#5fc0dc; --soft:#173640; --crit:#ff8a80; --ok:#86c995; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--sans); padding:24px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px)); }
+main, nav, footer { max-width:1040px; margin:0 auto; }
+nav { display:flex; flex-wrap:wrap; gap:4px 20px; font:13px var(--mono); margin-bottom:36px; }
+nav b { font-weight:500; margin-right:auto; }
+a { color:var(--changed); } a:focus-visible { outline:2px solid var(--changed); outline-offset:2px; }
+h1 { font-size:clamp(26px,4.4vw,40px); line-height:1.15; font-weight:600; margin:0 0 14px; max-width:22em; text-wrap:balance; }
+.lead { font-size:18px; color:var(--muted); max-width:42em; margin:0 0 28px; }
+.row { display:grid; grid-template-columns:128px minmax(0,1fr); gap:6px 24px; border-top:1px solid var(--rule); padding:20px 0; }
+.row > h2 { font:500 12px/1.5 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:3px 0 0; }
+@media (max-width:700px) { .row { grid-template-columns:minmax(0,1fr) } }
+.row > div { min-width:0 } .row p { margin:0 0 10px; max-width:44em } .row > div > :last-child { margin-bottom:0 }
+h3 { font-size:17px; margin:22px 0 6px; } h2.t { font-size:24px; margin:36px 0 8px; }
+code { font-family:var(--mono); font-size:.9em; } pre { overflow-x:auto; background:var(--panel); border:1px solid var(--rule); padding:12px 14px; font:13px/1.55 var(--mono); margin:0 0 10px; }
+.bad { color:var(--crit); } .scroll { overflow-x:auto; margin-bottom:12px; }
+table { border-collapse:collapse; width:100%; font-size:15px; } th { text-align:left; font:500 12px var(--mono); color:var(--muted); letter-spacing:.04em; padding:0 14px 5px 0; }
+td { border-top:1px solid var(--rule); padding:7px 14px 7px 0; vertical-align:top; } td:first-child { min-width:7em }
+iframe { width:100%; height:660px; border:1px solid var(--rule); background:var(--bg); display:block; }
+figure { margin:0 0 8px } figcaption { color:var(--muted); font-size:14px; margin-top:8px }
+.method { max-width:46em } .toc { columns:2; padding-left:18px } @media (max-width:700px) { .toc { columns:1 } }
+footer { border-top:1px solid var(--rule); padding-top:14px; color:var(--muted); font-size:14px; margin-top:12px }
+</style></head><body>
+<nav><b>Human context engineering</b><a href="index.html">Overview</a><a href="change-sheet.html">How a change sheet works</a><a href="examples.html">Examples</a><a href="method.html">Method</a><a href="https://github.com/patdmc/human-context-engineering">Source</a></nav>
+<main>
+<h1>Two pull requests, as sheets</h1>
+<p class="lead">Both are merged changes to <code>pallets/click</code>. Neither test suite was run for the sheet, so both leave that claim open.</p>
+<h2 class="t">A path error stays on one line</h2><p>One line of behaviour, and a surface effect the diff does not announce: the translation key changed.</p><figure><iframe src="sheets/click-2728.html" title="Change sheet for click-2728" loading="lazy"></iframe><figcaption> <a href="sheets/click-2728.html">Open it full size</a>.</figcaption></figure><p><a href="sheets/click-2728.json">The data behind it</a></p>
+<h2 class="t">Help shows the default a flag will use</h2><p>One name changed. Nothing on the pull request now shows that its test fails on the old code.</p><figure><iframe src="sheets/click-2730.html" title="Change sheet for click-2730" loading="lazy"></iframe><figcaption> <a href="sheets/click-2730.html">Open it full size</a>.</figcaption></figure><p><a href="sheets/click-2730.json">The data behind it</a></p>
+</main>
+</body></html>

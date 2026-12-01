@@ -1,0 +1,4 @@
+PROBLEM: buckets: CHANGES.rst is in no bucket
+PROBLEM: read[0]: src/click/types.py:8950 has 1090 lines at 38c0579d7
+PROBLEM: obligations[2]: tests/test_types.py does not contain test_newline_in_path
+nothing written: 3 problems

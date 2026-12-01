@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How a Change Sheet Works</title><meta name="description" content="How a change sheet is built and what it refuses."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>
+/* Layout: the sheet's own instrument style. Label rail on the left, content on the right, the example itself as the hero. */
+:root { --bg:#f7f8f6; --panel:#fff; --fg:#1b211f; --muted:#5b6560; --rule:#d9dedb; --changed:#0b6e8a; --soft:#dcecf1; --crit:#b3261e; --ok:#2f6b3c;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121615; --panel:#1a1f1e; --fg:#e6ebe8; --muted:#98a39e; --rule:#2f3735; --changed:#5fc0dc; --soft:#173640; --crit:#ff8a80; --ok:#86c995; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--sans); padding:24px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px)); }
+main, nav, footer { max-width:1040px; margin:0 auto; }
+nav { display:flex; flex-wrap:wrap; gap:4px 20px; font:13px var(--mono); margin-bottom:36px; }
+nav b { font-weight:500; margin-right:auto; }
+a { color:var(--changed); } a:focus-visible { outline:2px solid var(--changed); outline-offset:2px; }
+h1 { font-size:clamp(26px,4.4vw,40px); line-height:1.15; font-weight:600; margin:0 0 14px; max-width:22em; text-wrap:balance; }
+.lead { font-size:18px; color:var(--muted); max-width:42em; margin:0 0 28px; }
+.row { display:grid; grid-template-columns:128px minmax(0,1fr); gap:6px 24px; border-top:1px solid var(--rule); padding:20px 0; }
+.row > h2 { font:500 12px/1.5 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:3px 0 0; }
+@media (max-width:700px) { .row { grid-template-columns:minmax(0,1fr) } }
+.row > div { min-width:0 } .row p { margin:0 0 10px; max-width:44em } .row > div > :last-child { margin-bottom:0 }
+h3 { font-size:17px; margin:22px 0 6px; } h2.t { font-size:24px; margin:36px 0 8px; }
+code { font-family:var(--mono); font-size:.9em; } pre { overflow-x:auto; background:var(--panel); border:1px solid var(--rule); padding:12px 14px; font:13px/1.55 var(--mono); margin:0 0 10px; }
+.bad { color:var(--crit); } .scroll { overflow-x:auto; margin-bottom:12px; }
+table { border-collapse:collapse; width:100%; font-size:15px; } th { text-align:left; font:500 12px var(--mono); color:var(--muted); letter-spacing:.04em; padding:0 14px 5px 0; }
+td { border-top:1px solid var(--rule); padding:7px 14px 7px 0; vertical-align:top; } td:first-child { min-width:7em }
+iframe { width:100%; height:660px; border:1px solid var(--rule); background:var(--bg); display:block; }
+figure { margin:0 0 8px } figcaption { color:var(--muted); font-size:14px; margin-top:8px }
+.method { max-width:46em } .toc { columns:2; padding-left:18px } @media (max-width:700px) { .toc { columns:1 } }
+footer { border-top:1px solid var(--rule); padding-top:14px; color:var(--muted); font-size:14px; margin-top:12px }
+</style></head><body>
+<nav><b>Human context engineering</b><a href="index.html">Overview</a><a href="change-sheet.html">How a change sheet works</a><a href="examples.html">Examples</a><a href="method.html">Method</a><a href="https://github.com/patdmc/human-context-engineering">Source</a></nav>
+<main>
+
+<h1>The author writes judgment; git supplies the facts</h1>
+<p class="lead">A sheet is a JSON file. A script renders it, fills in what git knows, and writes nothing when a claim lacks what its status requires.</p>
+<section class="row"><h2>Write</h2><div><p>Two claims from the 2728 sheet. One cites lines. The other has nothing behind it, and says what is missing.</p><pre>{
+ &quot;obligations&quot;: [
+  {
+   &quot;claim&quot;: &quot;The new test asserts the escaped newline&quot;,
+   &quot;status&quot;: &quot;inspected&quot;,
+   &quot;lines&quot;: &quot;tests/test_types.py:241-246&quot;
+  },
+  {
+   &quot;claim&quot;: &quot;The new test fails on the old code and passes on the new&quot;,
+   &quot;status&quot;: &quot;open&quot;,
+   &quot;missing&quot;: &quot;no CI check is on the pull request now; not run for this sheet&quot;
+  }
+ ]
+}</pre></div></section><section class="row"><h2>Refused</h2><div><p>The same sheet with three errors: a changed file in no bucket, a citation past the end of the file, and a test that is not there. Real output:</p><pre class="bad">PROBLEM: buckets: CHANGES.rst is in no bucket
+PROBLEM: read[0]: src/click/types.py:8950 has 1090 lines at 38c0579d7
+PROBLEM: obligations[2]: tests/test_types.py does not contain test_newline_in_path
+nothing written: 3 problems</pre><p>The fix is to find the support or lower the status.</p></div></section><section class="row"><h2>Landed?</h2><div><p>Read from the default branch, never from a badge.</p><div class="scroll"><table><thead><tr><th>What git shows</th><th>The sheet says</th></tr></thead><tbody><tr><td>Head is an ancestor, or a commit there carries the same patch, or every commit is there under another id</td><td>Yes</td></tr><tr><td>It landed, and every changed file is back as it was</td><td>Landed, then reverted</td></tr><tr><td>Some files match and no commit carries the patch</td><td>Not established</td></tr><tr><td>Nothing there, while the pull request says MERGED</td><td>No. The pull request says MERGED</td></tr><tr><td>Nothing there, and the local copy may be old</td><td>Not established</td></tr></tbody></table></div></div></section><section class="row"><h2>Status</h2><div><div class="scroll"><table><thead><tr><th>Word</th><th>Needs</th></tr></thead><tbody><tr><td>proved</td><td>a run, and the reference it was compared against</td></tr><tr><td>tested</td><td>a named test in a file, and a green check or a recorded run</td></tr><tr><td>inspected</td><td>lines that exist at that commit</td></tr><tr><td>open</td><td>what is missing</td></tr></tbody></table></div></div></section><section class="row"><h2>Limits</h2><div><p>The script checks that lines, files and test names exist. It cannot tell whether they support the claim, or whether a run recorded by hand took place. The sheet is longer than one screen.</p></div></section>
+</main>
+</body></html>

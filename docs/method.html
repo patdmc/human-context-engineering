@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Method</title><meta name="description" content="The method behind the sheets."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>
+/* Layout: the sheet's own instrument style. Label rail on the left, content on the right, the example itself as the hero. */
+:root { --bg:#f7f8f6; --panel:#fff; --fg:#1b211f; --muted:#5b6560; --rule:#d9dedb; --changed:#0b6e8a; --soft:#dcecf1; --crit:#b3261e; --ok:#2f6b3c;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121615; --panel:#1a1f1e; --fg:#e6ebe8; --muted:#98a39e; --rule:#2f3735; --changed:#5fc0dc; --soft:#173640; --crit:#ff8a80; --ok:#86c995; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--sans); padding:24px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px)); }
+main, nav, footer { max-width:1040px; margin:0 auto; }
+nav { display:flex; flex-wrap:wrap; gap:4px 20px; font:13px var(--mono); margin-bottom:36px; }
+nav b { font-weight:500; margin-right:auto; }
+a { color:var(--changed); } a:focus-visible { outline:2px solid var(--changed); outline-offset:2px; }
+h1 { font-size:clamp(26px,4.4vw,40px); line-height:1.15; font-weight:600; margin:0 0 14px; max-width:22em; text-wrap:balance; }
+.lead { font-size:18px; color:var(--muted); max-width:42em; margin:0 0 28px; }
+.row { display:grid; grid-template-columns:128px minmax(0,1fr); gap:6px 24px; border-top:1px solid var(--rule); padding:20px 0; }
+.row > h2 { font:500 12px/1.5 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:3px 0 0; }
+@media (max-width:700px) { .row { grid-template-columns:minmax(0,1fr) } }
+.row > div { min-width:0 } .row p { margin:0 0 10px; max-width:44em } .row > div > :last-child { margin-bottom:0 }
+h3 { font-size:17px; margin:22px 0 6px; } h2.t { font-size:24px; margin:36px 0 8px; }
+code { font-family:var(--mono); font-size:.9em; } pre { overflow-x:auto; background:var(--panel); border:1px solid var(--rule); padding:12px 14px; font:13px/1.55 var(--mono); margin:0 0 10px; }
+.bad { color:var(--crit); } .scroll { overflow-x:auto; margin-bottom:12px; }
+table { border-collapse:collapse; width:100%; font-size:15px; } th { text-align:left; font:500 12px var(--mono); color:var(--muted); letter-spacing:.04em; padding:0 14px 5px 0; }
+td { border-top:1px solid var(--rule); padding:7px 14px 7px 0; vertical-align:top; } td:first-child { min-width:7em }
+iframe { width:100%; height:660px; border:1px solid var(--rule); background:var(--bg); display:block; }
+figure { margin:0 0 8px } figcaption { color:var(--muted); font-size:14px; margin-top:8px }
+.method { max-width:46em } .toc { columns:2; padding-left:18px } @media (max-width:700px) { .toc { columns:1 } }
+footer { border-top:1px solid var(--rule); padding-top:14px; color:var(--muted); font-size:14px; margin-top:12px }
+</style></head><body>
+<nav><b>Human context engineering</b><a href="index.html">Overview</a><a href="change-sheet.html">How a change sheet works</a><a href="examples.html">Examples</a><a href="method.html">Method</a><a href="https://github.com/patdmc/human-context-engineering">Source</a></nav>
+<main>
+<div class="method"><h1>The method, one topic at a time</h1><p class="lead">Rendered from the repository. Each topic ends with a test. The tests have not been run on readers.</p><ul class="toc"><li><a href="#intent-ladder">The intent ladder</a></li><li><a href="#change-as-proof">A change as a proof</a></li><li><a href="#evidence-marks">Evidence marks</a></li><li><a href="#disclosure">Progressive disclosure</a></li><li><a href="#diagrams">Diagrams</a></li><li><a href="#boundaries">Boundaries</a></li><li><a href="#sheet-anatomy">Anatomy of a drawing sheet</a></li><li><a href="#overlays">Overlays</a></li><li><a href="#prior-art">Prior art</a></li></ul><section id="intent-ladder"><h2 class="t">The intent ladder</h2>
+<p>A reader checks a system or a change against what it was for. The page gives them that first.</p>
+<h3>The rungs</h3>
+<div class="scroll"><table><thead><tr><th>Rung</th><th>Answers</th><th>Example</th></tr></thead><tbody><tr><td>Intent</td><td>What need does this meet, stated as the need</td><td>"A borrower sees one due date, the same at every branch"</td></tr><tr><td>Purpose</td><td>Why this approach meets the need</td><td>One loan record per copy, joined with each branch's opening days</td></tr><tr><td>Function</td><td>What it does</td><td>Resolves default, format and branch rules into one date per loan</td></tr><tr><td>Form</td><td>How it is built</td><td>A rules table, a date function, a nightly export per branch</td></tr></tbody></table></div>
+<h3>Rules</h3>
+<ul><li>Intent is the top rung and is stated in words, as a need</li><li>Purpose explains intent indirectly; a reader given only purpose has to infer the intent, which is costly for anyone but the author</li><li>Each rung is checked against the intent directly, since a rung does not follow strictly from the one above it</li><li>The page names the recorded request it answers and says whether the request is met, partly met, or not met</li><li>Where no request is on record, the page says so</li><li>Intent builds: each acknowledgement can add to it, and the page shows the intent as it stands now</li><li>Mechanism never takes the headline</li></ul>
+<h3>Test</h3>
+<p>Cover everything below the first screen. A reader who sees only what remains can say what was needed and whether it was delivered.</p>
+<h3>Sources</h3>
+<ul><li>Rasmussen's abstraction hierarchy supplies the idea of rungs from purpose down to physical form (unverified citation; see <code>prior-art.md</code>)</li><li>The naming of the top rung as intent, and the acknowledgement rule, are from <code>../overlays/pat/rules.md</code></li></ul></section><section id="change-as-proof"><h2 class="t">A change as a proof</h2>
+<p>A change is presented so a reader can try to show it fails the intent, step by step, and find that it survives.</p>
+<h3>Rules</h3>
+<ul><li>State the intent the change answers before anything else</li><li>Split the intent into parts and mark each part delivered, partly delivered, or not delivered</li><li>Show behaviour before and after in the reader's terms</li><li>Show the mechanism as a picture</li><li>Partition the diff into named groups whose line counts sum to the whole</li><li>Name the few places a reader should read in full</li><li>List what is not shown to hold, in plain words</li><li>End with the decision asked of the reader and a way to check it themselves</li><li>Remove ambiguity at each step; an ambiguous step cannot be checked</li></ul>
+<h3>Which changes need review</h3>
+<div class="scroll"><table><thead><tr><th>Change</th><th>Needs</th></tr></thead><tbody><tr><td>Alters behaviour</td><td>Review against the intent</td></tr><tr><td>Preserves behaviour (an upgrade, a port, a refactor)</td><td>Validation: run old and new on the same inputs and compare</td></tr></tbody></table></div>
+<h3>Wording</h3>
+<p>"Survives every attempt to show it fails the intent" is the claim. "Unfalsifiable" means untestable and is avoided.</p>
+<h3>Test</h3>
+<p>A reader who was not the author can state the intent, point to the step most likely to be wrong, and say how they would test it.</p>
+<h3>Sources</h3>
+<ul><li>Refinement, proof-carrying code, and assurance cases are the closest established forms (unverified citations; see <code>prior-art.md</code>)</li><li>The proof framing and the review and validation split are from <code>../overlays/pat/rules.md</code></li></ul></section><section id="evidence-marks"><h2 class="t">Evidence marks</h2>
+<p>Knowledge is information that has been confirmed by something independent of its author. A page says, for each claim, which kind of support it has.</p>
+<h3>The marks</h3>
+<div class="scroll"><table><thead><tr><th>Mark</th><th>Means</th><th>Example</th></tr></thead><tbody><tr><td>Checked</td><td>Read from a primary source by the page's author: a file, a commit, a live schema, traffic</td><td>"12 branches, 4 formats (README, Status, with the date read)"</td></tr><tr><td>Machine-confirmed</td><td>A test, a validator, or a build asserts it</td><td>"<code>lend check loans</code> passes"</td></tr><tr><td>Stated</td><td>The source's author says so and nothing else confirms it</td><td>"Sized at 50 checkouts a minute per branch"</td></tr><tr><td>Proposed</td><td>A draft that binds nothing yet</td><td>"Derived hold limit (draft)"</td></tr><tr><td>Inferred</td><td>The page's author's own pairing or reading</td><td>A dashed line between two names that the source lists and does not join</td></tr></tbody></table></div>
+<h3>Rules</h3>
+<ul><li>Every number carries its source and date</li><li>A claim with no mark is treated as Stated</li><li>A copy is not a confirmation: two documents that descend from one source count once</li><li>A search that found nothing is provisional until indirect paths are checked</li><li>Uncertainty is stated once, beside the claim</li><li>Where the page's sources disagree, the page shows both and says which is newer</li></ul>
+<h3>Test</h3>
+<p>Pick any claim on the page. A reader can name the file or run that would show it false.</p>
+<h3>Sources</h3>
+<ul><li>Whewell's consilience of inductions (unverified citation; see <code>prior-art.md</code>)</li><li>The definition of knowledge and the verification rules are from <code>../overlays/pat/rules.md</code></li></ul></section><section id="disclosure"><h2 class="t">Progressive disclosure</h2>
+<p>A person holds a few things in mind at once. The page shows that many at rest and lets the reader open the rest.</p>
+<h3>Rules</h3>
+<ul><li>One screen at rest: intent, a few rules, and the top level of the picture</li><li>The top level has three to five parts</li><li>Every part opens in place, so the reader keeps their position</li><li>A part opens to its own parts, and a leaf opens to its rule or its real artifact</li><li>The reader sets the pace; nothing opens by itself</li><li>"Show everything" and "top level only" are always offered</li><li>A count of what is showing tells the reader how much is hidden</li><li>A path to follow lights one route across every level and opens what it passes through</li><li>The full record sits underneath the page and is linked from it</li></ul>
+<h3>Labels</h3>
+<p>Once the top level is small, each label carries the page.</p>
+<ul><li>A label states something the reader could not have guessed</li><li>The plain common word wins: "mock" over "simulated provider"</li><li>A phrase that needs the diagram to decode it is replaced</li><li>Text describes the system, never the drawing: "several apps hold a copy of its address", not "its colour is in several callers"</li><li>A shape is shown as the real type or file from the repository, never as a prose list of fields</li></ul>
+<h3>Test</h3>
+<p>Read only the labels at rest, in order. They form a true, complete sentence about the system.</p>
+<h3>Sources</h3>
+<ul><li>Shneiderman's visual information-seeking mantra: overview first, zoom and filter, then details on demand (unverified citation; see <code>prior-art.md</code>)</li><li>The label test and the pacing rule are from <code>../overlays/pat/rules.md</code></li></ul></section><section id="diagrams"><h2 class="t">Diagrams</h2>
+<p>A diagram conveys. The record of every part and line is a different document and sits underneath.</p>
+<h3>Show the problem</h3>
+<p>The measure is how much a reader takes in per glance. A problem is drawn so it can be seen; prose is the fallback for what cannot be drawn.</p>
+<ul><li>Draw every instance of the thing that is wrong. Ten copies are ten marks on the page, and the reader counts them</li><li>A disagreement is two marks side by side with the difference ringed</li><li>A quantity that grows is drawn growing: a bar, a count of boxes, a line crossing a limit</li><li>A sequence that goes wrong is played on the drawing, step by step, where the reader can pause it</li><li>A numbered list of steps beside a drawing is a sign the drawing is not yet showing it</li><li>Every drawn mark links to the code, file, or record it stands for</li></ul>
+<h3>Projection</h3>
+<p>A system has more dimensions than a page. Every diagram is a projection, and the projection chosen states what matters. Choose it for the intent, and say which one it is.</p>
+<h3>Colour</h3>
+<ul><li>Colour carries meaning; decoration is left out</li><li>One colour per kind of thing, held across the whole page and across pages</li><li>The same thing has the same colour wherever it appears</li><li>A pattern is coloured the same on both sides of a boundary</li><li>Colour links what the undrawn lines would have linked</li><li>One colour is reserved for the argument: annotations, and a frame around what changes</li><li>Text on a fill meets a contrast ratio of 4.5 to 1 or better</li><li>When more than one colouring is useful, offer a switch and name each scheme</li></ul>
+<h3>Lines</h3>
+<ul><li>One line to a named group stands for the N lines it replaces</li><li>A line is drawn only when its absence would mislead</li><li>A line the source states is solid; a line inferred is dashed, and the page says which is which</li></ul>
+<h3>State</h3>
+<ul><li>Built and merged is drawn solid</li><li>Decided and not built is dashed and uses one fixed colour</li><li>Proposed and undecided is labelled as proposed in words</li></ul>
+<h3>Before and after</h3>
+<p>When the point is a change, draw the same parts twice with a switch between the states. Positions and colours stay fixed, so the eye sees only what moved.</p>
+<h3>Test</h3>
+<p>Take the colour away. If the page reads the same, colour was decoration. Take a line away. If nobody is misled, it was not needed.</p>
+<h3>Sources</h3>
+<ul><li>Bertin on the visual variables and Tufte on data-ink and small multiples (unverified citations; see <code>prior-art.md</code>)</li><li>The colour, line and projection rules are from <code>../overlays/pat/rules.md</code></li></ul></section><section id="boundaries"><h2 class="t">Boundaries</h2>
+<p>A design pattern is a boundary, and a statement of what is opaque to each side. This file is the lens used to choose a diagram's segments and to explain a design.</p>
+<h3>Three questions</h3>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Tells you</th></tr></thead><tbody><tr><td>What does it separate?</td><td>The two sides, each named in a few words</td></tr><tr><td>What becomes opaque to each side?</td><td>What the boundary buys</td></tr><tr><td>What still crosses, and where is it joined?</td><td>What the boundary costs</td></tr></tbody></table></div>
+<h3>Grades of boundary</h3>
+<div class="scroll"><table><thead><tr><th>Grade</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Entangled</td><td>The boundary exists and is complete, because the code runs, but its crossings are scattered through the code</td><td>JDK internals before modules; Spring configuration</td></tr><tr><td>Declared</td><td>The crossings are gathered and written down in one place</td><td>An app's declared dependencies</td></tr><tr><td>Enforced</td><td>Nothing undeclared can cross</td><td>A component's imports under a deny-by-default host</td></tr></tbody></table></div>
+<h3>Rules for facts</h3>
+<ul><li>Each fact has one owner, and only the owner changes it</li><li>Copies are views: read-only, derived from the owner, rebuildable</li><li>A join is placed with the consumer that needs it; a join many consumers share moves down once it is common and stable</li><li>A history of changes is the truth, and every bounded reader works from a view of it</li></ul>
+<h3>Failure modes</h3>
+<div class="scroll"><table><thead><tr><th>Failure</th><th>Looks like</th></tr></thead><tbody><tr><td>Too early</td><td>An interface with one implementation: a file, a name and a jump, and nothing made opaque</td></tr><tr><td>Unenforced</td><td>A boundary in name that callers cross for years; the bill arrives at once</td></tr><tr><td>Wrong cut</td><td>A dependency split across the boundary; both sides must still be read together</td></tr><tr><td>Derived value frozen</td><td>A per-instance setting computed once from fleet-wide facts and never recomputed</td></tr></tbody></table></div>
+<h3>Use in a diagram</h3>
+<ul><li>Segments are the sides of the main boundary</li><li>Joins are what crosses, and each join opens to the real contract</li><li>Colour follows the fact: filled at its owner, outlined at a view</li></ul>
+<h3>Sources</h3>
+<p>Written from memory on 2026-11-22 and unverified: Parnas 1972 (decomposition by likely change), Simon 1962 (near-decomposability), Codd 1970 (normalization), Fowler 2015 (monolith first), Kreps 2013 (the log), Kiczales 1997 (scattering and tangling), Cockburn 2005 (ports and adapters), Hyrum's Law.</p></section><section id="sheet-anatomy"><h2 class="t">Anatomy of a drawing sheet</h2>
+<p>A drawing sheet explains why a system or a decision exists. It is one page: a claim, the size of the problem, and one drawing the reader can switch between states and look at through lenses.</p>
+<h3>Parts, top to bottom</h3>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Holds</th><th>Rule</th></tr></thead><tbody><tr><td>Header</td><td>Name, the decision it answers, status, the date it was read</td><td>Status is the source's own, in its words</td></tr><tr><td>Headline</td><td>The claim, in one or two sentences</td><td>A need or a consequence; no mechanism</td></tr><tr><td>Rules</td><td>Up to three constraints the design holds</td><td>From the source's wording</td></tr><tr><td>Jump row</td><td>A link to each section</td><td>Every section has an id</td></tr><tr><td>Figures</td><td>Four to six large numbers</td><td>Each has its source in the note below</td></tr><tr><td>Scale sheet</td><td>A chart of how big the problem is</td><td>Drawn from measured data; the sample and its limits are stated beneath</td></tr><tr><td>Bar</td><td>State buttons, lens buttons, show and hide</td><td>The page's link follows what is showing</td></tr><tr><td>The drawing</td><td>The system, on a framed sheet</td><td>Same positions in every state</td></tr><tr><td>Further drawings</td><td>One subject each: a request path, a deployment</td><td>Split into its own page when it stops serving the headline</td></tr><tr><td>Notes</td><td>What the chosen lens and lifted covers refer to</td><td>Notes carry the links; the drawing carries none</td></tr><tr><td>Asked</td><td>Questions real listeners asked, each answered in two sentences</td><td>Taken from a recording or thread, never invented</td></tr><tr><td>Resources</td><td>A plain bulleted list, each line a description then its link</td><td>One entry per line</td></tr></tbody></table></div>
+<h3>States</h3>
+<p>A state is the same drawing under a different arrangement of ownership: how it is today, how it is with an existing platform, how it is with the proposal. Positions and colours stay fixed, so the eye sees only what moved.</p>
+<ul><li>Name a state after what it is (the product's own name), never after an abstraction ("explicit")</li><li>Each state has a title that makes its claim</li><li>A state shows what exists; what could be built is drawn dashed and labelled</li></ul>
+<h3>Lenses</h3>
+<p>A lens is a domain of concern: connection configuration, image and vulnerabilities, performance and cost. Choosing one dims everything outside it, in every drawing on the page, and counts what is left.</p>
+<ul><li>A lens appears as a button and as a row on the drawing with one line per state</li><li>The count under the headline changes with the lens: many places before, few after</li><li>The lens's note states the pain in the words of someone who had it, and links to the code</li></ul>
+<h3>Marks on the drawing</h3>
+<div class="scroll"><table><thead><tr><th>Mark</th><th>Means</th></tr></thead><tbody><tr><td>Filled</td><td>Owned and editable where it sits</td></tr><tr><td>Dashed outline</td><td>A read-only view, or not built yet; the legend says which</td></tr><tr><td>Dark left edge</td><td>A shared library already does this work</td></tr><tr><td>Signal colour</td><td>The argument: a disagreement, a missing owner, a refusal</td></tr><tr><td>Cover</td><td>A text-heavy region the reader lifts</td></tr></tbody></table></div>
+<h3>A series of sheets</h3>
+<ul><li>One subject per sheet. When a sheet starts to hold a second subject (a boundary and the host that enforces it), split it and link the two</li><li>Every sheet in a series carries the same series row in its header: every page in reading order, the current one unlinked. A page added later is added to every earlier page in the same pass</li><li>The series row and the Resources list both link back; the lens note that another sheet draws in full links to that sheet</li><li>Keep the page list in one file the builds read, so a new page is one row and a rebuild</li><li>A page with no build script is still kept in the repository as its published HTML, so it can be edited and republished</li><li>A linked page that is still private is a dead link for every other reader. Say so when publishing</li></ul>
+<h3>Things that do not belong</h3>
+<ul><li>A background grid or other decoration</li><li>An "evidence and limits" section; limits go in the one-paragraph source note under the figure they limit</li><li>A numbered list of steps beside a drawing that could show them</li><li>Text that describes the drawing ("the blue cards") where it should describe the system</li><li>A grid of parts arranged to look disordered; duplication across instances shows the problem</li></ul>
+<h3>Sources</h3>
+<p>Settled over four pages built between 2026-11-22 and 2026-11-30. The author's corrections are in <code>../overlays/pat/rules.md</code>.</p></section><section id="overlays"><h2 class="t">Overlays</h2>
+<p>The method is general. An overlay is one author's or one team's rules laid on top of it: their words for things, their colours, what they have rejected before.</p>
+<h3>Where a skill looks, in order</h3>
+<ol><li><code>.claude/hce-overlay.md</code> in the current project</li><li><code>~/.claude/hce-overlay.md</code> for the user</li><li>An overlay the user names or pastes in the conversation</li></ol>
+<p>Every overlay found is read. Where two disagree, the later in this list wins.</p>
+<h3>What an overlay may change</h3>
+<div class="scroll"><table><thead><tr><th>May change</th><th>May not change</th></tr></thead><tbody><tr><td>Wording, tone, and banned phrases</td><td>Evidence marks and the rule that every number has a source</td></tr><tr><td>Colours, typefaces, and layout conventions</td><td>The rule that a proposal is never drawn as built</td></tr><tr><td>Which sections a page has</td><td>The rule that a page is rendered and looked at before it is called done</td></tr><tr><td>Names for states and lenses</td><td>The rule that nothing is shared or published without being asked</td></tr></tbody></table></div>
+<h3>Format</h3>
+<p>A Markdown file of dated rules, in the author's words where they were spoken.</p>
+<pre># &lt;Name&gt;&#x27;s rules
+
+## The goal
+- 2026-11-23: &quot;the goal is maximal human information conveyance&quot;
+
+## Colour
+- One fill per kind, on a plain ground
+- Red is reserved for the argument
+
+## Rejected
+- 2026-11-23: a grid of parts interleaved to look entangled: &quot;intentionally messy&quot;</pre>
+<h3>Keeping it current</h3>
+<p>When the author corrects a page, the correction goes into their overlay the same day, with the date and their words. A rule that proves general is then proposed for the method.</p>
+<h3>Without an overlay</h3>
+<p>The skills work with none. They use the defaults in the references and ask the questions an overlay would have answered: audience, tone, and what has been rejected before.</p></section><section id="prior-art"><h2 class="t">Prior art</h2>
+<p>Every entry was written from memory on 2026-11-22. None has been checked against the source. Verify an entry before citing it outside this repository, then mark it checked with the date.</p>
+<div class="scroll"><table><thead><tr><th>Idea used here</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>Rungs from purpose down to physical form</td><td>Jens Rasmussen, the abstraction hierarchy, 1980s</td><td>Unverified</td></tr><tr><td>Overview first, zoom and filter, then details on demand</td><td>Ben Shneiderman, "The Eyes Have It", 1996</td><td>Unverified</td></tr><tr><td>Progressive disclosure in interfaces</td><td>John Carroll and Mary Beth Rosson, 1980s; Nielsen Norman Group articles</td><td>Unverified</td></tr><tr><td>Data-ink, small multiples, layering and separation</td><td>Edward Tufte, <em>The Visual Display of Quantitative Information</em> (1983) and <em>Envisioning Information</em> (1990)</td><td>Unverified</td></tr><tr><td>Visual variables: position, size, value, colour, shape</td><td>Jacques Bertin, <em>Semiology of Graphics</em>, 1967</td><td>Unverified</td></tr><tr><td>Working memory holds about four chunks</td><td>Nelson Cowan, 2001</td><td>Unverified</td></tr><tr><td>Levels of architecture diagram</td><td>Simon Brown, the C4 model</td><td>Unverified</td></tr><tr><td>A structured argument that a system meets a claim</td><td>Assurance cases; Goal Structuring Notation</td><td>Unverified</td></tr><tr><td>Evidence shipped with the code it supports</td><td>George Necula, proof-carrying code, 1997</td><td>Unverified</td></tr><tr><td>Independent lines of evidence converging</td><td>William Whewell, consilience of inductions, 1840</td><td>Unverified</td></tr><tr><td>Decompose around decisions likely to change</td><td>David Parnas, 1972</td><td>Unverified</td></tr><tr><td>Nearly decomposable systems</td><td>Herbert Simon, "The Architecture of Complexity", 1962</td><td>Unverified</td></tr><tr><td>One fact stored once</td><td>Edgar Codd, 1970</td><td>Unverified</td></tr><tr><td>The log as the unifying abstraction</td><td>Jay Kreps, "The Log", 2013</td><td>Unverified</td></tr></tbody></table></div></section></div>
+</main>
+</body></html>

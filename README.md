@@ -1,56 +1,70 @@
 # Human context engineering
 
-Context engineering chooses what a model is given so it can act. This repository holds the same discipline pointed at a person: the least information that completely conveys a system or a change and its effect, arranged so the reader sets the pace.
+**Someone has to judge a change they did not write.** Context engineering picks what a model needs in order to act. This points it at the person: the least that lets them see what was wanted, whether it was delivered, and what nothing has shown yet.
 
-## Layout
+[![A change sheet for a pull request to pallets/click](examples/change-sheet/click-2728.png)](https://patdmc.github.io/human-context-engineering/sheets/click-2728.html)
 
-| Path | Holds |
-|---|---|
-| `plugin/` | What is installed and published: the manifest and the skills, each self-contained |
-| `plugin/skills/drawing-sheet/` | A system or decision as one interactive drawing: states, lenses, covers |
-| `plugin/skills/change-sheet/` | One change on one screen: intent first, met or not, what to read |
-| `knowledge/` | The method, one topic per file. The one source for every skill's `references/` |
-| `overlays/` | One author's rules, in their words, dated. `overlays/pat/` is the first |
-| `examples/change-sheet/` | Two sheets for public pull requests, as data and as built |
-| `study/` | A reader test: the pull requests, the answer key, the protocol. Not yet run |
-| `tests/` | `python3 -m unittest discover tests` |
-| `tools/sync_references.py` | Copies `knowledge/` into each skill's `references/`; `--check` reports drift |
+A real pull request, as a sheet. [Open it](https://patdmc.github.io/human-context-engineering/sheets/click-2728.html), or read [the site](https://patdmc.github.io/human-context-engineering/): explanations, examples and the method.
 
-## Skills
+## Two skills
 
-| Skill | Input | Output |
-|---|---|---|
-| `drawing-sheet` | A repository, doc, deck, recording or decision | A "why" page: headline, scale sheet, one drawing in several states, lenses, notes with links |
-| `change-sheet` | A pull request, branch or commit range | One screen: intent, intent met, landed, behaviour, mechanism, shape, read these, obligations, decide |
+| Skill | Input | Output | State |
+|---|---|---|---|
+| `change-sheet` | A pull request, branch or commit range | The intent, whether each part is met, whether it landed, what to read, what is unproven, what is asked of you | Built from data; tested; two public examples |
+| `drawing-sheet` | A repository, doc, deck or decision | One drawing of why a system exists, switched between states and lenses | Early: no public example, and new lenses need a script edit |
 
-`change-sheet` is built from JSON by `assets/sheet.py`, which takes line counts, landed status and excerpts from git and refuses a claim whose cited lines, file or test name do not exist. Whether they support the claim, and whether a recorded run happened, is for a person to judge.
+## What keeps a change sheet honest
 
-Each skill folder holds `SKILL.md` (the procedure), `references/` (generated from `knowledge/`) and `assets/` (styles, scripts, and `check.py`).
+The author writes judgment as JSON. `sheet.py` takes the facts from git and GitHub, and writes nothing when a claim lacks what its status requires:
 
-## Overlays
+```
+PROBLEM: buckets: CHANGES.rst is in no bucket
+PROBLEM: read[0]: src/click/types.py:8950 has 1090 lines at 38c0579d7
+PROBLEM: obligations[2]: tests/test_types.py does not contain test_newline_in_path
+nothing written: 3 problems
+```
 
-An overlay is one author's rules on top of the method. A skill reads, in order, `.claude/hce-overlay.md` in the project, `~/.claude/hce-overlay.md`, and any overlay named in the conversation. It may change wording, colour, layout and sections. It may not loosen the evidence rules. `knowledge/overlays.md` has the format.
+It checks that cited lines, files and test names exist. Whether they support the claim, and whether a run recorded by hand took place, is for a person to judge.
 
 ## Install
 
-Claude Code, linked so the copy in use is the copy here:
-
 ```
-ln -s <this repo>/plugin/skills/drawing-sheet ~/.claude/skills/drawing-sheet
-ln -s <this repo>/plugin/skills/change-sheet ~/.claude/skills/change-sheet
-ln -s <this repo>/overlays/pat/rules.md ~/.claude/hce-overlay.md
+git clone https://github.com/patdmc/human-context-engineering
+cd human-context-engineering
+ln -s "$PWD/plugin/skills/change-sheet" ~/.claude/skills/change-sheet
+ln -s "$PWD/plugin/skills/drawing-sheet" ~/.claude/skills/drawing-sheet
 ```
 
-Claude Desktop: publish `plugin/` to the organization library from Claude Code, then install it from the library. In Desktop the skills cannot read a repository or render a page; each `SKILL.md` says what that changes.
+Then, in Claude Code inside a repository: `/change-sheet 1234`. Needs Python 3.9, git 2.39 or later, and `gh` for pull requests.
 
-## Changing the method
+In Claude Desktop, publish `plugin/` to the organization library from Claude Code and install it from there. Without a shell the skills cannot read a repository or run the script; each `SKILL.md` says what that changes.
 
-1. Edit the file in `knowledge/`.
-2. Run `python3 tools/sync_references.py`.
-3. Run the tests. Build the starter (`assets/starter_build.py`) and run its skill's `assets/check.py` on the result.
-
-A correction from an author goes into their overlay first, dated. A rule that proves general moves to `knowledge/`.
+To add your own rules, write `~/.claude/hce-overlay.md`. An overlay may change wording, colour, layout and sections, and may not loosen the evidence rules. `knowledge/overlays.md` has the format; `overlays/pat/` is one author's.
 
 ## Status
 
-Started 2026-11-22; restructured 2026-11-26. Two skills. The pages they were developed on are not in this repository. Every citation in `knowledge/prior-art.md` is unverified.
+- **Not shown to work on readers.** A reader test is designed in `study/` and has not been run
+- Every citation in `knowledge/prior-art.md` is unverified
+- A change sheet is longer than one screen
+- Started 2026-11-22. The first pages it was developed on are not in this repository
+
+## Working on it
+
+| Path | Holds |
+|---|---|
+| `plugin/skills/` | The two skills, each self-contained: `SKILL.md`, `references/`, `assets/` |
+| `knowledge/` | The method, one topic per file; the source for `references/` and the site |
+| `examples/` | Worked sheets, as data and as built, and one the script refuses |
+| `study/` | The reader test. `key.json` is the answer key: **do not read it if you will author or read sheets for the test** |
+| `docs/` | The site, generated |
+| `overlays/` | Authors' rules, dated |
+
+After a change:
+
+```
+python3 tools/sync_references.py      # knowledge/ into each skill
+python3 tools/build_site.py           # knowledge/ and examples/ into docs/
+python3 -m unittest discover tests
+```
+
+Both tools take `--check`. After changing a drawing-sheet asset, build `assets/starter_build.py` and run `assets/check.py` on the result. An author's correction goes into their overlay first, dated; a rule that proves general moves to `knowledge/`.
