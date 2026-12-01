@@ -6,7 +6,7 @@
 
 Only what is listed here is published: no overlay and no study answer key.
 """
-import html, json, os, re, sys
+import html, json, os, re, runpy, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "https://github.com/patdmc/human-context-engineering"
@@ -103,7 +103,7 @@ def page(title, body, desc):
             '<title>%s</title><meta name="description" content="%s">'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">'
             '<style>%s</style></head><body>\n<nav><b>Human context engineering</b><a href="index.html">Overview</a><a href="change-sheet.html">How a change sheet works</a>'
-            '<a href="examples.html">Examples</a><a href="method.html">Method</a><a href="%s">Source</a></nav>\n<main>\n%s\n</main>\n</body></html>\n') % (
+            '<a href="examples.html">Examples</a><a href="readers-context.html">The reader</a><a href="method.html">Method</a><a href="%s">Source</a></nav>\n<main>\n%s\n</main>\n</body></html>\n') % (
                 html.escape(title), html.escape(desc), CSS, REPO, body)
 
 
@@ -124,12 +124,17 @@ def build():
                                         '<style>*{box-sizing:border-box}body{margin:0}</style></head><body>\n%s</body></html>\n') % s
         out["sheets/%s.json" % name] = read("examples", "change-sheet", name + ".json")
 
+    body = runpy.run_path(os.path.join(ROOT, "examples", "readers-context", "build.py"))["PAGE"]
+    body = body.replace('<p class="ey">', '<p class="ey"><a href="index.html">Human context engineering</a><br>', 1)
+    out["readers-context.html"] = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                                   '<style>body{margin:0}</style></head><body>\n%s</body></html>\n') % body
+
     out["index.html"] = page("Human Context Engineering", """
 <h1>Someone has to judge a change they did not write</h1>
 <p class="lead">Context engineering picks what a model needs in order to act. This points it at the person: the least that lets them see what was wanted, whether it was delivered, and what nothing has shown yet.</p>
 %s
 <p></p>
-%s%s%s%s%s""" % (
+%s%s%s%s%s%s""" % (
         sheet_frame("click-2728", "A real pull request to <code>pallets/click</code>, as a sheet. The need is the headline. Two claims are marked open, because nothing was found that shows them."),
         row("Read it", "<p><strong>First line:</strong> the need, and who asked for it, when and where. The mechanism never takes the headline.</p>"
             "<p><strong>Intent met?</strong> The need in parts, each marked built, already met or not built, with the lines or test behind it, or a mark that it is only stated.</p>"
@@ -139,6 +144,7 @@ def build():
             "<tr><td>Reviewers, CI result</td><td>GitHub, when a pull request is given</td></tr>"
             "<tr><td>Intent, parts, claims, what to read</td><td>The author's judgment, as data. Citations must exist</td></tr>"
             "<tr><td>Whether a citation supports its claim</td><td>You</td></tr></tbody></table></div>"),
+        row("Why", '<p>The limit on what a person can take in is real, and no one number says where it falls. <a href="readers-context.html">What is measured about it</a>, with sources, and which context practices for models carry over to people.</p>'),
         row("Two skills", '<p><strong>change-sheet</strong> shows one change. Built from data and checked: <a href="change-sheet.html">how it works</a>, <a href="examples.html">examples</a>.</p>'
             "<p><strong>drawing-sheet</strong> shows why a system exists: one drawing, switched between states and lenses. It has no public example yet, and a page with lenses other than its own needs its script edited by hand.</p>"),
         row("Status", "<p><strong>Not shown to work on readers.</strong> A reader test is designed, with ten pull requests and an answer key, and has not been run. Every citation behind the method is unverified. One author's corrections shaped most of it.</p>"),

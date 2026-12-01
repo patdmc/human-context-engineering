@@ -6,6 +6,8 @@
 
 A real pull request, as a sheet. [Open it](https://patdmc.github.io/human-context-engineering/sheets/click-2728.html), or read [the site](https://patdmc.github.io/human-context-engineering/): explanations, examples and the method.
 
+**Why:** the limit on what a person can take in is real, and no one number says where it falls. [What is measured about it](https://patdmc.github.io/human-context-engineering/readers-context.html), with sources.
+
 ## Two skills
 
 | Skill | Input | Output | State |
@@ -54,7 +56,7 @@ To add your own rules, write `~/.claude/hce-overlay.md`. An overlay may change w
 |---|---|
 | `plugin/skills/` | The two skills, each self-contained: `SKILL.md`, `references/`, `assets/` |
 | `knowledge/` | The method, one topic per file; the source for `references/` and the site |
-| `examples/` | Worked sheets, as data and as built, and one the script refuses |
+| `examples/` | Worked change sheets, as data and as built, one the script refuses, and the reader's-context sheet |
 | `study/` | The reader test. `key.json` is the answer key: **do not read it if you will author or read sheets for the test** |
 | `docs/` | The site, generated |
 | `overlays/` | Authors' rules, dated |
