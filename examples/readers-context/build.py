@@ -52,7 +52,7 @@ T='''<title>The Reader's Context</title>
 :root[data-theme="dark"]{--bg:#10182b;--fg:#e4e9f5;--muted:#a3adc3;--rule:#2c3850;--hi:#1a2540;--sig:#ff8165;--f0:#6ba6e4;--f1:#e0a14e;--f2:#58bda6;--none:#47536d;color-scheme:dark}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.42 var(--disp);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
 .sheet{max-width:1140px;margin:0 auto}.ey{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 10px}.ey b,.open{color:var(--sig);font-weight:500}a{color:inherit}
-h1{font-size:clamp(26px,3.8vw,43px);line-height:1.13;font-weight:500;margin:0 0 10px;max-width:22em;text-wrap:balance}.lead{font-size:19px;margin:0 0 24px;max-width:44em;color:var(--muted)}
+h1{font-size:clamp(26px,3.8vw,43px);line-height:1.13;font-weight:500;margin:0 0 10px;max-width:22em;text-wrap:balance}.lead{font-size:clamp(19px,2.2vw,25px);margin:0 0 8px;max-width:44em}.why{margin:0 0 24px;color:var(--muted);max-width:52em}
 h2{font-size:22px;font-weight:500;margin:38px 0 4px;text-wrap:balance}.sub{margin:0 0 14px;color:var(--muted);max-width:52em}
 .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}@media(max-width:760px){.four{grid-template-columns:minmax(0,1fr)}}.four>div{border-top:2px solid var(--fg);padding-top:8px;min-width:0}.four h3{font-size:18px;font-weight:500;margin:0 0 2px;line-height:1.2}.four p{margin:0 0 10px;color:var(--muted);font-size:14.5px}.four svg{width:100%;height:auto;display:block}
 svg text{font:14.5px var(--disp);fill:var(--fg)}svg .v{font-weight:500}.l1{fill:var(--f0)}.l2{fill:var(--f2)}.l0{fill:var(--none)}.b1{fill:var(--f1)}.b2{fill:var(--f2)}.b0{fill:var(--none)}
@@ -65,8 +65,9 @@ ul{margin:8px 0 0;padding-left:18px;max-width:62em;display:grid;gap:6px}details{
 </style>
 <div class="sheet">
 <p class="ey"><b>Draft</b> · sources read 2026-12-01, listed below with what was checked · applying reading research to code review is extrapolation, and marked</p>
-<h1>The limit on what a person can take in is real. No one number says where it falls</h1>
-<p class="lead">The premise: machines can write faster than people can judge, and judging is the part left to people. So lay the work out for the reader.</p>
+<h1>The PR is not the bottleneck, human attention is</h1>
+<p class="lead">And we're spending all our effort maximizing the wrong context window</p>
+<p class="why">Machines can write faster than people can judge, and judging is the part left to people. So lay the work out for the reader.</p>
 <div class="four">
 <div><h3>What a change costs the person who reads it</h3><p>Time to review each one with care, at 200 lines an hour, the rate one study found effective.</p>@LINES<p style="margin-top:8px">The last is a real commit in this project, written by an agent. The times are arithmetic; nobody was timed, and the rate may not hold for hours on end.</p></div>
 <div><h3>More at once, less found</h3><p>Share of planted defects found, 50 people. The small change always came first.</p>@SIZE<h3 style="margin-top:14px">The same defect, in a later file: less found</h3><p>One five-file change holding two defects. One group saw A's file first and B's last; the other, the reverse. Share who found each. The difference for B is too small to tell from chance.</p>@POS</div>
@@ -79,7 +80,7 @@ ul{margin:8px 0 0;padding-left:18px;max-width:62em;display:grid;gap:6px}details{
 <h2>Practices for a model, turned toward a person</h2>
 <div class="key">@KEY</div>
 <div class="scroll"><table class="pr"><thead><tr><th>For a model</th><th>For a person</th><th></th><th>What is known</th></tr></thead><tbody>@P</tbody></table></div>
-<h2>Finding your own limit</h2>
+<h2>The limit is real, and no one number says where it falls</h2>
 <div class="two"><div><b>It depends on more than length</b><span>Who is reading, what they already hold, how hard it is, what it is for. Three to five things at once is the closest to a constant, and an expert's one thing is large</span></div><div><b>So measure it where the work is</b><span>Plant known defects in real changes. Record size, place and time, and whether each was found. The place the curve drops is your number</span></div></div>
 <h2>Where this could be wrong</h2>
 <ul><li><span class="open">Less can mean shallower.</span> People who learned from a synthesis knew less deeply, even when the facts were the same. Showing less is not the aim; showing what decides is.</li>

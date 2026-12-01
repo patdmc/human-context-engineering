@@ -144,7 +144,7 @@ def build():
             "<tr><td>Reviewers, CI result</td><td>GitHub, when a pull request is given</td></tr>"
             "<tr><td>Intent, parts, claims, what to read</td><td>The author's judgment, as data. Citations must exist</td></tr>"
             "<tr><td>Whether a citation supports its claim</td><td>You</td></tr></tbody></table></div>"),
-        row("Why", '<p>The limit on what a person can take in is real, and no one number says where it falls. <a href="readers-context.html">What is measured about it</a>, with sources, and which context practices for models carry over to people.</p>'),
+        row("Why", '<p>The PR is not the bottleneck, human attention is. <a href="readers-context.html">What is measured about it</a>, with sources, and which context practices for models carry over to people.</p>'),
         row("Two skills", '<p><strong>change-sheet</strong> shows one change. Built from data and checked: <a href="change-sheet.html">how it works</a>, <a href="examples.html">examples</a>.</p>'
             "<p><strong>drawing-sheet</strong> shows why a system exists: one drawing, switched between states and lenses. It has no public example yet, and a page with lenses other than its own needs its script edited by hand.</p>"),
         row("Status", "<p><strong>Not shown to work on readers.</strong> A reader test is designed, with ten pull requests and an answer key, and has not been run. Every citation behind the method is unverified. One author's corrections shaped most of it.</p>"),

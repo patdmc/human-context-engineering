@@ -29,6 +29,7 @@ Pat McCarthy's rules and conventions, in his words where quoted, with the date h
 - 2026-11-21: the ladder is not a Markov chain: "each step does not follow strictly from the previous"
 - 2026-11-21: "we assume the intent is complete at the start, and what really happens is it builds"
 - He rejected a first sheet whose headline was the mechanism
+- 2026-12-01: rejected a hedged headline ("the title is bad") and a lead that began "The premise:". His: "The PR is not the bottleneck, human attention is". Interpretation: the headline states the claim, and the limits go lower down
 
 ## A change as a proof
 

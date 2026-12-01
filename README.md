@@ -6,7 +6,7 @@
 
 A real pull request, as a sheet. [Open it](https://patdmc.github.io/human-context-engineering/sheets/click-2728.html), or read [the site](https://patdmc.github.io/human-context-engineering/): explanations, examples and the method.
 
-**Why:** the limit on what a person can take in is real, and no one number says where it falls. [What is measured about it](https://patdmc.github.io/human-context-engineering/readers-context.html), with sources.
+**Why:** the PR is not the bottleneck, human attention is. [What is measured about it](https://patdmc.github.io/human-context-engineering/readers-context.html), with sources.
 
 ## Two skills
 
