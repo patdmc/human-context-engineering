@@ -23,7 +23,7 @@ Pat McCarthy's rules and conventions, in his words where quoted, with the date h
 
 ## Intent
 
-- 2026-11-21: intent goes front and centre, stated as the need. His example: "we need to be able to enforce business rules for authorization and access in the application code; we couldn't before, we can now"
+- 2026-11-21: intent goes front and centre, stated as the need
 - 2026-11-21: "Intent is always the top rung. Purpose is an explanation of intent, but indirectly."
 - 2026-11-21: the sheet "is an ack back to the original intent"
 - 2026-11-21: the ladder is not a Markov chain: "each step does not follow strictly from the previous"
