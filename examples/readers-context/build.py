@@ -16,12 +16,12 @@ pos=hb([(a,100*k/n,"%d%% (%d of %d)"%(round(100*k/n),k,n),c) for a,k,n,c in (("D
 # practice: machine, person, evidence kind, what is known
 P=[
 ("Token budget","Say what there is to read before asking for it, and keep one change small","t","Reviewers found more of the seeded defects in the small change."),
-("What matters goes where it is not lost","Put the part that decides first, not in file order","t","For one defect, 61% found it in the first file and 36% in the last. For the other, no detectable difference."),
+("What matters goes where it is not lost","Put the part that decides first, not in file order","t","For one defect, 61% found it in the first file and 36% in the last. For the other, no detectable difference. Writing the order in the description is another matter: pull requests that did merged less often, perhaps because they were harder."),
 ("Progressive disclosure","Open in place, at the reader's pace, with one sentence on each closed part saying what is at stake","e","Titles alone were skipped often. With a one-sentence preview, fewer were. Neither detectably raised comprehension (48 readers, a privacy policy)."),
 ("Forced into context","A script puts open obligations, irreversible steps and unmet intent on the page, whatever the reader opens","m","Reasoning: it does not rely on anyone knowing to ask."),
 ("Evals","Before approving, say what the change does and what could break, from memory, after a gap","e","A delayed summary more than doubled how well people judged their own understanding. Reading questions with their answers did nothing detectable."),
 ("Compaction","State where things stand. Keep the source one step away","a","Against: model summaries made broader claims than the paper far more often than people's did. Learning from a synthesis went less deep than from a search."),
-("Fresh context per task","One class of change per review","m","Reasoning, from change size. Not tested here as a separate practice."),
+("Fresh context per task","One class of change per review","t","Mixed: 28 people reviewing a mixed change or the same change split. Split, fewer false alarms; no detectable gain in defects found, or in time."),
 ("A second model reads it","Use it, and do not count it as a person's reading","a","Against: given an LLM's review, 29 professionals found no more of the serious issues and saved no time."),
 ]
 KIND={"t":("tested in code review","●"),"e":("tested elsewhere: reading, learning","◐"),"m":("reasoning only","○"),"a":("evidence against it as usually done","✕")}
@@ -33,6 +33,8 @@ SRC=[
 (1,"Cowan 2010, Current Directions","https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/","3 to 5 meaningful items in young adults. Expertise changes what counts as one item"),
 (0,"Baum, Schneider and Bacchelli 2019, EMSE","https://doi.org/10.1007/s10664-018-9676-8","59% and 35% of seeded defects, 50 people. The small change always came first, so order is mixed in"),
 (1,"Fregnan et al. 2022, ESEC/FSE","https://arxiv.org/abs/2208.04259","34 of 56 against 18 of 50 for one defect; no detectable difference for the other. 106 people, one change; the paper reports 64% lower odds"),
+(1,"di Biase et al. 2019, PeerJ Computer Science","https://pmc.ncbi.nlm.nih.gov/articles/PMC7924728/","28 people; fewer false positives when split (p = 0.03), no significant difference in defects found"),
+(1,"Pull request descriptions, 2026 preprint","https://arxiv.org/abs/2602.14611","Odds ratio 0.351 for merging when a review order is given; 156 projects; not a measure of understanding"),
 (1,"Yang et al., metacomprehension meta-analysis","https://discovery.ucl.ac.uk/10150804/","115 studies, 15,889 people: 0.178 unaided, gains as drawn. Student texts, not code. Another meta-analysis found no gain from self-explaining"),
 (1,"Collapsible privacy policy study, 2026 preprint","https://arxiv.org/abs/2603.13747","48 people, eye tracking"),
 (1,"Tufano et al. 2024 preprint","https://arxiv.org/abs/2411.11401","29 professionals, 72 reviews"),
@@ -84,9 +86,10 @@ ul{margin:8px 0 0;padding-left:18px;max-width:62em;display:grid;gap:6px}details{
 <div class="two"><div><b>It depends on more than length</b><span>Who is reading, what they already hold, how hard it is, what it is for. Three to five things at once is the closest to a constant, and an expert's one thing is large</span></div><div><b>So measure it where the work is</b><span>Plant known defects in real changes. Record size, place and time, and whether each was found. The place the curve drops is your number</span></div></div>
 <h2>Where this could be wrong</h2>
 <ul><li><span class="open">Less can mean shallower.</span> People who learned from a synthesis knew less deeply, even when the facts were the same. Showing less is not the aim; showing what decides is.</li>
+<li><span class="open">Smaller is not the same as split.</span> People found more in a small change than a large one. When one mixed change was split, they raised fewer false alarms, with no detectable gain in defects found.</li>
 <li><span class="open">Doubt the famous numbers.</span> 200 to 400 lines as a limit of the mind, 70 to 90% of defects found, 23 minutes to refocus: a research agent could support none of them at source as usually quoted. The first two come from a vendor.</li>
 <li><span class="open">Not measured:</span> that these practices together make people judge changes better. Nothing here has been tried as a whole.</li></ul>
-<details><summary>Thirteen sources, one of them not checked directly</summary><ul><li><span class="mk">●</span> the figure was found in the source's own text or abstract · <span class="mk">○</span> reported by a research agent only; the source could not be opened again</li>@S</ul></details>
+<details><summary>Fifteen sources, one of them not checked directly</summary><ul><li><span class="mk">●</span> the figure was found in the source's own text or abstract · <span class="mk">○</span> reported by a research agent only; the source could not be opened again</li>@S</ul></details>
 </div>
 '''
 rep={"@LINES":cost,"@SIZE":size,"@POS":pos,"@KNOW":know,"@KEY":"".join('<span><span class="mk">%s</span> %s</span>'%(m,e(t)) for t,m in KIND.values()),"@P":prow,"@S":srows}

@@ -5,12 +5,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import FACTS, e, svg  # noqa: E402
 
 PROSE = ("An agent opens a pull request of 970 lines. Reviewed with care, at 200 lines an hour, it takes 4 h 51 min; a 24-line change takes 7 min. "
-         "Size also costs attention: reviewers found 59% of the planted defects in a small change, and 35% in a large one. Place matters too: 61% found a defect when its file came first, "
-         "and 36% found it when the same file came last. So split the change, and put the part that decides first.")
+         "Size also costs attention: reviewers found 59% of the planted defects in a small change, and 35% in a large one. Place can matter too: 61% found one defect when its file came first, "
+         "and 36% when it came last; for a second defect, the gap was too small to tell from chance. So keep changes small, and put the part that decides first. "
+         "Splitting one mixed change, in another study, cut false alarms and showed no gain in defects found.")
 BUL = "<ul>%s</ul>" % "".join("<li>%s</li>" % e(t) for _, t in FACTS)
 TAB = ('<div class="scroll"><table><thead><tr><th></th><th>Better</th><th>Worse</th></tr></thead><tbody>'
        "<tr><td>Time to review with care</td><td>24 lines: 7 min</td><td>970 lines: 4 h 51 min</td></tr><tr><td>Planted defects found</td><td>small change: 59%</td><td>large change: 35%</td></tr>"
-       "<tr><td>The same defect found</td><td>its file first: 61%</td><td>its file last: 36%</td></tr><tr><td>So</td><td colspan=\"2\">Split the change, and put the part that decides first.</td></tr></tbody></table></div>")
+       "<tr><td>One defect found</td><td>its file first: 61%</td><td>its file last: 36%</td></tr><tr><td>A second defect</td><td colspan=\"2\">gap too small to tell from chance</td></tr><tr><td>So</td><td colspan=\"2\">Keep changes small, and put the part that decides first.</td></tr><tr><td>Splitting a mixed change</td><td>fewer false alarms</td><td>no gain in defects found</td></tr></tbody></table></div>")
 DIA = '<div class="dia">%s</div>' % "".join(svg(i) for i in range(4))
 CARD = lambda cls: "".join('<div class="fr" data-f="%d"%s>%s<p>%s</p></div>' % (i, "" if i == 0 else " hidden", svg(i), e(t)) for i, (_, t) in enumerate(FACTS))
 ANI = '<div id="ani">%s</div><p class="note" id="anin">Plays once, six seconds a drawing. You cannot stop it or go back.</p>' % CARD("a")
@@ -18,8 +19,8 @@ STEP = '<div id="stp">%s</div><p class="ctl"><button type="button" id="back" dis
 VID = '<video controls playsinline preload="metadata" src="media/attention.mp4" aria-label="The four drawings with captions, 22 seconds, no sound"></video><p class="note">The four drawings with captions. No voice.</p>'
 INT = ('<div class="int"><p><label for="ln">Lines in the change: <b id="lnv">970</b></label><input id="ln" type="range" min="24" max="970" value="970"><br>Time to review with care: <b id="tm">4 h 51 min</b></p>'
        '<p>Size of the change: <button type="button" data-k="size" data-v="59" aria-pressed="false">small</button> <button type="button" data-k="size" data-v="35" aria-pressed="true">large</button> Planted defects found: <b id="size">35%</b></p>'
-       '<p>The defect\'s file: <button type="button" data-k="pos" data-v="61" aria-pressed="false">first</button> <button type="button" data-k="pos" data-v="36" aria-pressed="true">last</button> Found by: <b id="pos">36%</b></p>'
-       "<p>So: split the change, and put the part that decides first.</p></div>")
+       '<p>The defect\'s file: <button type="button" data-k="pos" data-v="61" aria-pressed="false">first</button> <button type="button" data-k="pos" data-v="36" aria-pressed="true">last</button> That defect found by: <b id="pos">36%</b></p>'
+       "<p>For a second defect, the gap by position was too small to tell from chance.</p><p>So: keep changes small, and put the part that decides first. Splitting one mixed change, in another study, cut false alarms and showed no gain in defects found.</p></div>")
 # id, tab, body, who sets the pace, can you search it, see all at once
 MEDIA = [("prose", "Paragraph", "<p>%s</p>" % e(PROSE), "you", "yes", "yes"), ("bullets", "Bullets", BUL, "you", "yes", "yes"), ("table", "Table", TAB, "you", "yes", "yes"),
          ("diagram", "Diagram", DIA, "you", "labels", "yes"), ("animation", "Animation", ANI, "it does", "no", "no"), ("steps", "Steps", STEP, "you", "no", "no"),
@@ -27,7 +28,7 @@ MEDIA = [("prose", "Paragraph", "<p>%s</p>" % e(PROSE), "you", "yes", "yes"), ("
 ASK = [("How long does careful review of the 970 lines take?", ["about 1 hour", "about 2 and a half hours", "about 5 hours", "about 9 hours"], 2),
        ("What share of the planted defects was found in the large change?", ["22%", "35%", "47%", "59%"], 1),
        ("The defect's file moved from first to last. The share who found it went from", ["36% to 61%", "59% to 35%", "61% to 36%", "61% to 52%"], 2),
-       ("A 600-line change has its permission check in the last file. What do these facts suggest?", ["Write a longer description", "Send the permission check alone, first", "Ask for a second reviewer", "Move the check to the second file"], 1)]
+       ("A 600-line change has its permission check in the last file. What do these facts suggest?", ["Write a longer description", "Put the permission check first", "Ask for a second reviewer", "Split it, to find more defects"], 1)]
 
 CSS = """<style>
 .md svg text { font: 18px var(--sans); fill: var(--fg) } .md svg .h { font-size: 23px; font-weight: 600 } .md svg .v { font-weight: 600 } .md svg .in { fill: #1b211f }
