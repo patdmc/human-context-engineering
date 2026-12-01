@@ -6,7 +6,7 @@
 
 A real pull request, as a sheet. [Open it](https://patdmc.github.io/human-context-engineering/sheets/click-2728.html), or read [the site](https://patdmc.github.io/human-context-engineering/): explanations, examples and the method.
 
-**Why:** the PR is not the bottleneck, human attention is. [What is measured about it](https://patdmc.github.io/human-context-engineering/readers-context.html), with sources.
+**Why:** the PR is not the bottleneck, human attention is. [What is measured about it](https://patdmc.github.io/human-context-engineering/readers-context.html), with sources. [The same four facts in eight media](https://patdmc.github.io/human-context-engineering/media.html): try one.
 
 ## Two skills
 
@@ -56,7 +56,7 @@ To add your own rules, write `~/.claude/hce-overlay.md`. An overlay may change w
 |---|---|
 | `plugin/skills/` | The two skills, each self-contained: `SKILL.md`, `references/`, `assets/` |
 | `knowledge/` | The method, one topic per file; the source for `references/` and the site |
-| `examples/` | Worked change sheets, as data and as built, one the script refuses, and the reader's-context sheet |
+| `examples/` | Worked change sheets, as data and as built, one the script refuses, the reader's-context sheet, and the eight media |
 | `study/` | The reader test. `key.json` is the answer key: **do not read it if you will author or read sheets for the test** |
 | `docs/` | The site, generated |
 | `overlays/` | Authors' rules, dated |

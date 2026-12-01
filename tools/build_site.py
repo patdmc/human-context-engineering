@@ -48,6 +48,11 @@ def read(*p):
         return h.read()
 
 
+def on_disk(path):
+    with open(path, "rb") as h:
+        return h.read()
+
+
 def inline(s):
     out = []
     for i, part in enumerate(re.split(r"`([^`]+)`", s)):
@@ -103,7 +108,7 @@ def page(title, body, desc):
             '<title>%s</title><meta name="description" content="%s">'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">'
             '<style>%s</style></head><body>\n<nav><b>Human context engineering</b><a href="index.html">Overview</a><a href="change-sheet.html">How a change sheet works</a>'
-            '<a href="examples.html">Examples</a><a href="readers-context.html">The reader</a><a href="method.html">Method</a><a href="%s">Source</a></nav>\n<main>\n%s\n</main>\n</body></html>\n') % (
+            '<a href="examples.html">Examples</a><a href="readers-context.html">The reader</a><a href="media.html">Eight media</a><a href="method.html">Method</a><a href="%s">Source</a></nav>\n<main>\n%s\n</main>\n</body></html>\n') % (
                 html.escape(title), html.escape(desc), CSS, REPO, body)
 
 
@@ -129,6 +134,10 @@ def build():
     out["readers-context.html"] = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                                    '<style>body{margin:0}</style></head><body>\n%s</body></html>\n') % body
 
+    out["media.html"] = page("The Same Facts, Eight Ways", runpy.run_path(os.path.join(ROOT, "examples", "media", "build.py"))["BODY"], "The same four facts as a paragraph, table, diagram, video and more. Try one, then compare.")
+    with open(os.path.join(ROOT, "examples", "media", "attention.mp4"), "rb") as h:
+        out["media/attention.mp4"] = h.read()
+
     out["index.html"] = page("Human Context Engineering", """
 <h1>Someone has to judge a change they did not write</h1>
 <p class="lead">Context engineering picks what a model needs in order to act. This points it at the person: the least that lets them see what was wanted, whether it was delivered, and what nothing has shown yet.</p>
@@ -144,7 +153,7 @@ def build():
             "<tr><td>Reviewers, CI result</td><td>GitHub, when a pull request is given</td></tr>"
             "<tr><td>Intent, parts, claims, what to read</td><td>The author's judgment, as data. Citations must exist</td></tr>"
             "<tr><td>Whether a citation supports its claim</td><td>You</td></tr></tbody></table></div>"),
-        row("Why", '<p>The PR is not the bottleneck, human attention is. <a href="readers-context.html">What is measured about it</a>, with sources, and which context practices for models carry over to people.</p>'),
+        row("Why", '<p>The PR is not the bottleneck, human attention is. <a href="readers-context.html">What is measured about it</a>, with sources, and which context practices for models carry over to people. <a href="media.html">The same facts in eight media</a>: try one.</p>'),
         row("Two skills", '<p><strong>change-sheet</strong> shows one change. Built from data and checked: <a href="change-sheet.html">how it works</a>, <a href="examples.html">examples</a>.</p>'
             "<p><strong>drawing-sheet</strong> shows why a system exists: one drawing, switched between states and lenses. It has no public example yet, and a page with lenses other than its own needs its script edited by hand.</p>"),
         row("Status", "<p><strong>Not shown to work on readers.</strong> A reader test is designed, with ten pull requests and an answer key, and has not been run. Every citation behind the method is unverified. One author's corrections shaped most of it.</p>"),
@@ -193,14 +202,14 @@ def main():
     for p, s in want.items():
         path = os.path.join(docs, p)
         if "--check" in sys.argv:
-            if p not in have or read("docs", p) != s:
+            if p not in have or on_disk(path) != (s if isinstance(s, bytes) else s.encode()):
                 bad += 1
                 print("out of date: docs/" + p)
             continue
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as h:
-            h.write(s)
-    print("%d pages, %d problems" % (len(want), bad))
+        with open(path, "wb") as h:
+            h.write(s if isinstance(s, bytes) else s.encode())
+    print("%d files, %d problems" % (len(want), bad))
     return 1 if bad else 0
 
 
